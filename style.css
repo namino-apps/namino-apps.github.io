@@ -1,0 +1,30 @@
+:root{color-scheme:light;--ink:#142b44;--blue:#194e80;--gold:#eaca8b;--line:#d5dee6}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f8;color:var(--ink);font:112.5%/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(46rem,91%);margin:auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header,footer{padding:1.4rem 0}
+a{color:var(--blue);text-underline-offset:.26em;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid #b87b13;outline-offset:4px}
+.brand{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;font-weight:750;color:var(--ink);letter-spacing:.03em}
+.brand:before{content:"";width:1.6rem;height:1.6rem;border-radius:30%;background:linear-gradient(135deg,var(--ink) 45%,var(--gold) 45% 57%,var(--blue) 57%)}
+article,section{padding:clamp(1.25rem,5vw,2.5rem);border-radius:1.25rem}
+article{background:var(--ink);color:white;border-bottom:.3rem solid var(--gold)}
+small{letter-spacing:.08em;font-weight:600;color:var(--gold)}
+h1,h2{line-height:1.45;margin:0 0 .75rem}
+h1{font-size:clamp(1.55rem,5vw,2.35rem);margin-top:.5rem}
+h2{font-size:1.22rem}
+p{margin:.5rem 0}
+section{background:white;border:1px solid var(--line);margin-top:1.2rem}
+.primary{display:inline-block;background:var(--gold);color:var(--ink);padding:.7rem 1.1rem;border-radius:.65rem;font-weight:bold;text-decoration:none;margin-top:1rem}
+.primary:hover{background:#ffe6b7}
+details{border-top:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer;color:var(--blue);font-weight:bold}
+footer{font-size:.95rem;color:#485f74}
+.catalog{margin:2rem 0 0}
+.platform{font-size:.92rem;color:var(--blue);font-weight:600}
+h3{font-size:1.5rem;line-height:1.5;margin:.3rem 0}
+nav{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line);gap:.5rem 1rem}
+nav a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600}
+.app-link{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.2rem;padding:1.4rem;background:white;border:1px solid var(--line);border-radius:1rem;font-weight:700;font-size:1.15rem;text-decoration:none}
+.app-link:hover,.app-link:focus-visible{border-color:var(--blue);text-decoration:underline}
