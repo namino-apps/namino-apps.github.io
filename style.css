@@ -28,3 +28,10 @@ nav{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line);gap:.5re
 nav a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600}
 .app-link{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.2rem;padding:1.4rem;background:white;border:1px solid var(--line);border-radius:1rem;font-weight:700;font-size:1.15rem;text-decoration:none}
 .app-link:hover,.app-link:focus-visible{border-color:var(--blue);text-decoration:underline}
+.app-head{display:flex;align-items:center;gap:1rem}
+.app-head img{width:4rem;height:4rem;border-radius:22.5%;flex:none;box-shadow:0 .2rem .7rem rgba(20,43,68,.18)}
+.app-head h3{margin:0}
+.badge{display:inline-block;margin-left:.6rem;padding:.05rem .6rem;border-radius:999px;background:#fbf1dc;color:#7a5410;font-size:.78rem;font-weight:700;vertical-align:.1em}
+.app-name{display:inline-flex;align-items:center;gap:.85rem}
+.app-name img{width:2.6rem;height:2.6rem;border-radius:22.5%;flex:none;box-shadow:0 .15rem .5rem rgba(20,43,68,.15)}
+article.wave{padding-bottom:clamp(4.5rem,14vw,5.5rem);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 34 C75 4 150 4 225 30 S375 58 450 30 525 6 600 26' fill='none' stroke='%23a98bf5' stroke-width='5' stroke-linecap='round' opacity='.75'/%3E%3Cpath d='M0 46 C90 22 165 24 250 42 S410 60 480 42 560 26 600 36' fill='none' stroke='%235fe0c8' stroke-width='3' stroke-linecap='round' opacity='.5'/%3E%3C/svg%3E") no-repeat left bottom 1rem/100% 3rem}
