@@ -4,40 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Namino Apps｜アプリとサポート</title>
+<meta name="theme-color" content="#0f1c38">
+<title>NaMiNo Apps｜アプリとサポート</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><span class="brand">NaMiNo Apps</span><a href="support/">サポート</a></header>
+<header>
+  <a class="brand" href="./">
+    <span class="brand-mark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <path d="M2 14.5C5.5 10.5 8.5 10.5 12 14.5C15.5 18.5 18.5 18.5 22 14.5" stroke="#eaca8b" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M2 9.5C5.5 5.5 8.5 5.5 12 9.5C15.5 13.5 18.5 13.5 22 9.5" stroke="#57e0b8" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+      </svg>
+    </span>
+    <span>NaMiNo Apps</span>
+  </a>
+  <nav class="header-nav" aria-label="メインナビゲーション">
+    <a class="header-link" href="#apps">アプリ一覧</a>
+    <a class="header-link" href="support/">サポート</a>
+  </nav>
+</header>
+
 <main>
-<article>
-<h1>Namino Apps</h1>
-<p>毎日を少し楽にする、使いやすいアプリを開発しています。</p>
-</article>
-<h2 class="catalog">アプリ一覧</h2>
-<section>
-<div class="app-head"><img src="support/metalledger/icon.png" alt="" width="64" height="64"><div>
-<span class="platform">iPhone・iPad</span>
-<h3>貴金属買取電卓</h3>
-</div></div>
-<p>金やプラチナなどの相場と重量から買取金額を計算。店舗スタッフ用の査定画面と、お客様に金額をお見せする画面を切り替えられます。</p>
-<nav aria-label="貴金属買取電卓">
-<a href="support/metalledger/">使い方・お問い合わせ</a>
-<a href="privacy/metalledger/">プライバシーポリシー</a>
-</nav>
-</section>
-<section>
-<div class="app-head"><img src="support/barohead/icon.png" alt="" width="64" height="64"><div>
-<span class="platform">iPhone</span><span class="badge">近日公開</span>
-<h3>気圧なみ</h3>
-</div></div>
-<p>現在地や登録した場所の気圧の変化を、7日先までの予報グラフで確認。気圧が大きく変わる時間帯を通知とウィジェットでお知らせし、頭痛の記録と気圧の流れを並べて振り返れます。</p>
-<nav aria-label="気圧なみ">
-<a href="support/barohead/">使い方・お問い合わせ</a>
-<a href="privacy/barohead/">プライバシーポリシー</a>
-</nav>
-</section>
+  <article class="hero-card">
+    <span class="hero-eyebrow">iOS / iPadOS UTILITY APPS</span>
+    <h1>NaMiNo Apps</h1>
+    <p class="hero-lead">毎日を少し楽にする、使いやすいアプリを開発しています。</p>
+    <p class="hero-lead">現場での専門計算から日々の気圧・体調管理まで、直感的に使えるシンプルな道具をお届けします。</p>
+
+    <svg class="hero-wave-art" viewBox="0 0 800 95" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 56 C130 14, 250 14, 380 54 C510 94, 640 90, 800 40" fill="none" stroke="#eaca8b" stroke-width="2.4" opacity="0.4"/>
+      <path d="M0 70 C150 32, 270 36, 400 68 C530 100, 660 84, 800 56" fill="none" stroke="#a98bf5" stroke-width="3" opacity="0.48"/>
+      <path d="M0 84 C170 54, 300 60, 440 80 C580 100, 690 82, 800 72" fill="none" stroke="#57e0b8" stroke-width="2" opacity="0.42"/>
+    </svg>
+  </article>
+
+  <div class="section-head" id="apps">
+    <h2>アプリ一覧</h2>
+    <span class="section-sub">iPhone・iPad アプリ</span>
+  </div>
+
+  <!-- 貴金属買取電卓 -->
+  <section class="app-card theme-gold" aria-labelledby="title-metal">
+    <div class="app-head">
+      <div class="app-icon-box">
+        <img src="support/metalledger/icon.png" alt="貴金属買取電卓 アプリアイコン" width="74" height="74" onerror="this.style.display='none'">
+        <svg class="app-icon-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect width="120" height="120" fill="#10213e"/>
+          <rect x="7" y="7" width="106" height="106" rx="22" stroke="#eaca8b" stroke-width="3"/>
+          <circle cx="48" cy="68" r="22" stroke="#eaca8b" stroke-width="7"/>
+          <polygon points="48,45 34,29 41,21 55,21 62,29" fill="#eaca8b"/>
+          <rect x="56" y="44" width="44" height="56" rx="8" fill="#eaca8b"/>
+          <rect x="62" y="50" width="32" height="13" rx="3" fill="#10213e"/>
+          <text x="89" y="60.5" fill="#f5d68a" font-size="11" font-weight="900" text-anchor="end">¥</text>
+        </svg>
+      </div>
+      <div>
+        <div class="app-meta">
+          <span class="platform">iPhone・iPad</span>
+          <span class="badge live">公開中</span>
+        </div>
+        <h3 id="title-metal">貴金属買取電卓</h3>
+      </div>
+    </div>
+
+    <p class="app-desc">
+      金やプラチナなどの相場と重量から買取金額を計算。店舗スタッフ用の査定画面と、お客様に金額をお見せする画面を切り替えられます。
+    </p>
+
+    <div class="feature-pills">
+      <span class="feature-pill">地金・K24〜K9・Pt・Sv対応</span>
+      <span class="feature-pill">掛け率・紹介手数料の自動計算</span>
+      <span class="feature-pill">お客様提示画面のパスコードロック</span>
+    </div>
+
+    <nav class="app-actions" aria-label="貴金属買取電卓">
+      <a class="btn-detail" href="support/metalledger/">
+        <span>使い方・お問い合わせ</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <div class="sub-links">
+        <a href="privacy/metalledger/">プライバシーポリシー</a>
+      </div>
+    </nav>
+  </section>
+
+  <!-- 気圧なみ -->
+  <section class="app-card theme-wave" aria-labelledby="title-baro">
+    <div class="app-head">
+      <div class="app-icon-box">
+        <img src="support/barohead/icon.png" alt="気圧なみ アプリアイコン" width="74" height="74" onerror="this.style.display='none'">
+        <svg class="app-icon-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect width="120" height="120" fill="#0d1320"/>
+          <path d="M40 98 L40 86 C26 78, 22 60, 26 44 C31 26, 52 18, 72 24 C86 28, 94 40, 94 52 L100 62 L93 66 L93 78 C93 84, 88 86, 80 86 L76 86 L76 98 Z" stroke="#53e3b8" stroke-width="5.5" stroke-linejoin="round"/>
+          <path d="M8 60 C26 45, 44 74, 64 60 C84 46, 98 62, 112 58" stroke="#b47ef6" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="87" y1="23" x2="91" y2="12" stroke="#f3ad4e" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="93" y1="28" x2="103" y2="21" stroke="#f3ad4e" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="96" y1="36" x2="108" y2="36" stroke="#f3ad4e" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="app-meta">
+          <span class="platform">iPhone</span>
+          <span class="badge">近日公開</span>
+        </div>
+        <h3 id="title-baro">気圧なみ</h3>
+      </div>
+    </div>
+
+    <p class="app-desc">
+      現在地や登録した場所の気圧の変化を、7日先までの予報グラフで確認。気圧が大きく変わる時間帯を通知とウィジェットでお知らせし、頭痛の記録と気圧の流れを並べて振り返れます。
+    </p>
+
+    <div class="feature-pills">
+      <span class="feature-pill">7日先までの気圧予報グラフ</span>
+      <span class="feature-pill">急降下アラート通知＆ウィジェット</span>
+      <span class="feature-pill">頭痛記録と気圧変化の相関比較</span>
+    </div>
+
+    <nav class="app-actions" aria-label="気圧なみ">
+      <a class="btn-detail" href="support/barohead/">
+        <span>使い方・お問い合わせ</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <div class="sub-links">
+        <a href="privacy/barohead/">プライバシーポリシー</a>
+      </div>
+    </nav>
+  </section>
 </main>
-<footer>© NaMiNo Apps</footer>
+
+<footer>
+  <span>© NaMiNo Apps</span>
+  <div class="footer-links">
+    <a href="support/">サポート一覧</a>
+    <a href="privacy/metalledger/">プライバシー（貴金属買取電卓）</a>
+    <a href="privacy/barohead/">プライバシー（気圧なみ）</a>
+  </div>
+</footer>
 </body>
 </html>
