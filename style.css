@@ -618,7 +618,7 @@ footer {
 .legal-hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(1.5rem, 4.5vw, 2.4rem) clamp(1.5rem, 4.5vw, 2.4rem) clamp(3.4rem, 8vw, 4rem);
+  padding: clamp(1.5rem, 4.5vw, 2.4rem) clamp(1.5rem, 4.5vw, 2.4rem) clamp(4rem, 9vw, 4.2rem);
   border-radius: var(--radius-xl);
   background: linear-gradient(135deg, var(--ink-deep) 0%, var(--navy-card) 58%, #183561 100%);
   color: #ffffff;
@@ -630,14 +630,6 @@ footer {
   font-size: clamp(1.45rem, 4.4vw, 2rem);
   line-height: 1.35;
   margin: 0.7rem 0 0.35rem;
-}
-
-.legal-date {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.84rem;
-  position: relative;
-  z-index: 2;
 }
 
 .legal-card {
@@ -778,4 +770,51 @@ footer {
   .lang-switch a {
     padding: 0.28rem 0.55rem;
   }
+}
+
+/* 規約ページ: 見出しカード内の更新日・開発者・連絡先 */
+.legal-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.legal-meta span,
+.legal-meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.legal-meta svg {
+  flex: none;
+  opacity: 0.8;
+}
+
+.legal-meta a:hover,
+.legal-meta a:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(234, 202, 139, 0.6);
+  color: #ffffff;
+}
+
+.legal-note {
+  position: relative;
+  z-index: 2;
+  margin: 0.8rem 0 0;
+  max-width: 36rem;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.78rem;
+  line-height: 1.7;
 }
