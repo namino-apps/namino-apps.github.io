@@ -864,7 +864,7 @@ footer {
 }
 
 .metal-policy .legal-hero {
-  padding-block: var(--hero-pad);
+  padding-top: var(--hero-pad);
   background: linear-gradient(120deg, var(--ink) 30%, #194e80);
   border-color: var(--gold);
   isolation: isolate;
@@ -914,7 +914,25 @@ footer {
   margin-bottom: 0;
 }
 
-.metal-policy .legal-card a {
-  color: var(--blue);
-  text-underline-offset: 0.2em;
+.metal-policy .legal-foot {
+  margin-top: 1.25rem;
+  border-top-color: rgba(245, 226, 183, 0.32);
+  background: rgba(8, 25, 43, 0.48);
+}
+
+.metal-policy .legal-meta {
+  align-items: center;
+}
+
+.metal-policy .legal-meta span {
+  min-height: 44px;
+}
+
+.metal-policy .legal-meta svg {
+  color: var(--gold);
+}
+
+.metal-policy .legal-note {
+  color: #e3ebf3;
+  font-size: 0.9rem;
 }
