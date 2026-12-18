@@ -10,7 +10,46 @@
 <link rel="icon" href="icon.png" type="image/png">
 <style>
 .hero-card .primary { max-width: 100%; padding-inline: .8rem; justify-content: center; }
-.guide-link { margin: .5rem 0 1.3rem; }
+.guide-card {
+  display: grid;
+  grid-template-columns: 1fr 12rem;
+  align-items: center;
+  gap: .7rem 1.5rem;
+  margin-top: 1.35rem;
+  padding: clamp(1.25rem, 4.5vw, 2.2rem);
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(115deg, #fffdf7, #fbebc9);
+  border: 1px solid #d8b77a;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+.guide-card h2 { margin: 0; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.4; }
+.guide-card small { display: block; font-size: .95rem; color: var(--gold-deep); margin-bottom: .3rem; }
+.guide-card p { margin: 0; text-wrap: pretty; }
+.guide-card svg { grid-column: 2; grid-row: 1 / 4; width: 100%; }
+.guide-card span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: fit-content;
+  background: #142941;
+  color: white;
+  padding: .7rem 1.2rem;
+  border-radius: .8rem;
+  font-weight: 700;
+  margin-top: .25rem;
+}
+.guide-card b { color: var(--gold); font-size: 1.35rem; line-height: 1; }
+.guide-card:is(:hover, :focus-visible) span { background: var(--blue); }
+.guide-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 42rem) {
+  .guide-card { grid-template-columns: 1fr 22%; column-gap: .35rem; }
+  .guide-card svg { grid-row: 1; }
+  .guide-card p, .guide-card span { grid-column: 1 / -1; }
+  .guide-card span { width: 100%; justify-content: center; }
+}
 .hero-card .mail-link {
   background: transparent;
   color: white;
@@ -39,16 +78,30 @@
   <article class="hero-card">
     <span class="hero-eyebrow">貴金属買取電卓</span>
     <h1>サポート</h1>
-    <a class="primary guide-link" href="../../guide/metalledger/">
-      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/>
-      </svg>
-      使い方ガイドを見る →
-    </a>
     <p class="hero-lead">不具合については、端末の機種、OSとアプリのバージョン、問題が起きたときの操作をお知らせください。</p>
     <p class="hero-lead">お客様の情報や取引内容、パスコードは記載しないでください。</p>
     <a class="primary mail-link" href="mailto:namino.apps@gmail.com">namino.apps@gmail.com</a>
   </article>
+
+  <a class="guide-card" href="../../guide/metalledger/">
+    <h2><small>図でわかる 8 ステップ</small>使い方ガイド</h2>
+    <svg viewBox="0 0 200 160" aria-hidden="true">
+      <ellipse cx="100" cy="142" rx="87" ry="9" fill="#b58c44" opacity=".2"/>
+      <path d="M8 37Q54 20 100 45Q146 20 192 37V137Q146 122 100 145Q54 122 8 137Z" fill="#142941" stroke="#142941" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M12 31Q54 16 100 40Q146 16 188 31V129Q145 114 100 138Q55 114 12 129Z" fill="#eaca8b"/>
+      <path d="M18 20Q60 9 100 35V132Q60 106 18 117Z" fill="white"/>
+      <path d="M182 20Q140 9 100 35V132Q140 106 182 117Z" fill="#fffaf0"/>
+      <path d="M100 35V132" stroke="#dfc79d" stroke-width="3"/>
+      <path d="M146 17L165 16V56L155 48L146 56Z" fill="#05644d"/>
+      <g transform="rotate(9 59 60)" stroke="#97631d" stroke-width="2" stroke-linejoin="round">
+        <path d="M33 53L43 40H75L85 53L59 78Z" fill="#f6cf76"/>
+        <path d="M33 53H85M43 40L59 78L75 40M49 53L59 40L69 53" fill="none"/>
+      </g>
+      <path d="M36 89Q57 88 81 99M119 71L163 62M119 88L163 79M119 105L149 98" fill="none" stroke="#92a8bc" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <p>相場の入力から買取結果の確認まで、指輪の査定を例に解説します。数量の変更や鍵の操作も練習できます。</p>
+    <span>ガイドを見る <b aria-hidden="true">→</b></span>
+  </a>
 
   <section class="faq-card">
     <h2>よくあるご質問</h2>
