@@ -855,3 +855,66 @@ footer {
   max-width: 40rem;
 }
 
+
+/* 귀금속 계산 앱의 두 안내 페이지에만 앱 색상과 카드 간격을 적용한다. */
+.metal-policy {
+  --ink: #142941;
+  --gold: #f5e2b7;
+  background: #eef1f4;
+}
+
+.metal-policy .legal-hero {
+  padding-block: var(--hero-pad);
+  background: linear-gradient(120deg, var(--ink) 30%, #194e80);
+  border-color: var(--gold);
+  isolation: isolate;
+}
+
+.metal-policy .legal-hero > svg {
+  position: absolute;
+  z-index: -1;
+  width: 32%;
+  right: -4%;
+  top: -4%;
+  color: var(--gold);
+  opacity: 0.13;
+  transform: rotate(12deg);
+}
+
+.metal-policy h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 5.5vw, 2rem);
+  color: var(--gold);
+  text-wrap: balance;
+}
+
+.metal-policy .legal-meta a,
+.metal-policy .header-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.metal-policy .legal-card {
+  margin-top: 1rem;
+  padding: clamp(1.1rem, 4vw, 2rem);
+  font-size: 1.0625rem;
+}
+
+.metal-policy .legal-card h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.15em;
+}
+
+.metal-policy .legal-card h2::before {
+  background: var(--blue);
+}
+
+.metal-policy .legal-card p:last-child {
+  margin-bottom: 0;
+}
+
+.metal-policy .legal-card a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
