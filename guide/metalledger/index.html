@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#142941">
+<title>使い方ガイド｜貴金属買取電卓</title>
+<link rel="icon" href="../../support/metalledger/icon.png">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="guide.css">
+<script defer src="guide.js"></script>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="../../support/metalledger/">
+    <span class="brand-app-icon"><img src="../../support/metalledger/icon.png" width="35" height="35" alt=""></span>
+    貴金属買取電卓
+  </a>
+  <a class="header-link" href="../../support/metalledger/">サポート</a>
+</header>
+<main>
+  <div class="hero-card">
+    <svg class="scale" viewBox="0 0 240 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="metal" x2="0.85" y2="1">
+          <stop stop-color="#fff2cb"/><stop offset=".5" stop-color="#c68d35"/><stop offset=".8" stop-color="#ffdf93"/><stop offset="1" stop-color="#a36c24"/>
+        </linearGradient>
+        <linearGradient id="plate" x2="0.8" y2="1">
+          <stop stop-color="#fff"/><stop offset=".6" stop-color="#c4d6e8"/><stop offset="1" stop-color="#8ba5c0"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="120" cy="177" rx="104" ry="14" fill="#061223" opacity=".5"/>
+      <path d="M39 88H201L226 150V167Q226 178 215 178H25Q14 178 14 167V150Z" fill="#7892ab"/>
+      <path d="M39 82H201L226 149Q226 167 214 167H26Q14 167 14 149Z" fill="url(#plate)"/>
+      <ellipse cx="120" cy="91" rx="88" ry="31" fill="#637e99"/>
+      <ellipse cx="120" cy="85" rx="88" ry="31" fill="url(#plate)" stroke="#fff" stroke-width="2"/>
+      <ellipse cx="120" cy="94" rx="42" ry="9" fill="#284568" opacity=".25"/>
+      <g transform="rotate(-23 120 68)">
+        <ellipse cx="120" cy="68" rx="42" ry="23" fill="none" stroke="#986427" stroke-width="12"/>
+        <ellipse cx="120" cy="63" rx="42" ry="23" fill="none" stroke="url(#metal)" stroke-width="11"/>
+        <path d="M102 32L110 22H130L138 32L120 51Z" fill="#d5fbff" stroke="#fff" stroke-width="2"/>
+        <path d="M102 32H138M110 22L120 51L130 22" stroke="#79accf" fill="none"/>
+      </g>
+      <path d="M176 15V41M163 28H189M60 36V52M52 44H68" stroke="#f5e2b7" stroke-width="3" stroke-linecap="round"/>
+      <rect x="64" y="127" width="112" height="32" rx="6" fill="#142941"/>
+      <text x="120" y="151" text-anchor="middle" font-size="23" font-family="monospace" fill="#9aefcf">5.00 g</text>
+    </svg>
+    <span class="hero-eyebrow">貴金属買取電卓</span>
+    <h1>使い方ガイド</h1>
+    <p class="hero-lead">K18の指輪を例に、相場の入力から<br>買取結果の確認までをたどります。</p>
+    <a class="primary" href="#rates">最初から見る　↓</a>
+  </div>
+  <nav class="steps" aria-label="目次">
+    <a href="#rates">01　相場入力</a><a href="#entry">02　品物入力</a>
+    <a href="#check">03　お客様に提示</a><a href="#zero">04　数量の変更</a>
+    <a href="#adjust">05　金額の調整</a><a href="#finish">06　取引完了</a>
+    <a href="#result">07　買取結果</a><a href="#security">08　設定・保護</a>
+  </nav>
+  <aside>図は操作の例です。金額は架空のもので、実際の相場とは異なります。<br>
+    <strong>iPhone</strong> では「相場入力 → 適用単価 → 品物入力 → 査定明細」の順に進みます。
+    <strong>iPad</strong> の横向きでは、左のメニューから「相場・単価表」「査定・計算」を選びます。
+  </aside>
+
+  <section id="rates">
+    <div>
+      <h2>当日の相場を入れる</h2>
+      <p>「基準相場の編集（100%）」で、取引先の単価を<strong>1gあたりの円</strong>で入力します。表の下の「相場と全明細に反映」を押します。</p>
+      <p>例では、K18の単価10,000円に掛け率80%を適用し、1gあたり8,000円になります。</p>
+      <p class="note">相場は自動で更新されません。概算単価と、直接入力して固定した単価も確認してください。</p>
+    </div>
+    <figure>
+      <figcaption>基準相場の編集（100%）</figcaption>
+      <div class="pair">K18 <b class="field">10,000 円</b></div>
+      <div class="key blue">相場と全明細に反映</div>
+      <div class="pair">適用掛け率 <b>80%</b></div>
+      <div class="pair total">適用単価 <b>8,000円 / g</b></div>
+    </figure>
+  </section>
+
+  <section id="entry">
+    <div>
+      <h2>指輪の重さを入力する</h2>
+      <p>品位を選び、はかりで量った<strong>1個分の重量</strong>を入力します。必要なら品名を入れ、「明細に追加」を押します。</p>
+      <p>同じ品位でも重さが違う場合は、別の明細にします。同じ重さの品物だけ、数量を増やします。</p>
+      <p class="note">品名はお客様にも見えます。氏名、連絡先、社内メモは入力しないでください。</p>
+    </div>
+    <figure>
+      <figcaption>鑑定品の入力</figcaption>
+      <div class="tabs"><span>K24</span><b>K18</b><span>K14</span></div>
+      <div class="pair">重量（g）<b class="field">5.00</b></div>
+      <div class="pair">品名 <b class="field">指輪</b></div>
+      <div class="key green">＋　明細に追加</div>
+    </figure>
+  </section>
+
+  <section id="check">
+    <div>
+      <h2>明細を確認して提示する</h2>
+      <p>「査定明細」で品位・重量・数量を照合します。例では 8,000円 × 5g で <strong>40,000円</strong> です。</p>
+      <p>相場の更新日と反映状況を確認し、「お客様に提示」を押します。お客様用の画面に切り替わってから端末をお見せください。</p>
+      <p class="note">入力を間違えたら、スタッフ画面で行を左にスワイプし、ごみ箱を押して削除を確定します。</p>
+    </div>
+    <figure>
+      <figcaption>査定明細</figcaption>
+      <div class="pair"><b>① K18　指輪</b><b>5g</b></div>
+      <div class="key green">お客様に提示</div>
+      <div class="down">↓</div>
+      <div class="total">◆ 1点　 お買取金額 <strong>40,000円</strong></div>
+    </figure>
+  </section>
+
+  <section id="zero">
+    <div>
+      <h2>売らない品物を一時的に外す</h2>
+      <p>お買取金額の横の鍵を押して認証し、数量を「−」で<strong>0個</strong>にします。鍵を閉じると、その品物は表示されません。</p>
+      <p>再び売る場合は鍵を開けて「＋」を押します。品名や重量を入力し直す必要はありません。</p>
+      <p class="note">0個の品物は記録やコピーに含まれません。全品が0個のときは取引を完了できません。</p>
+    </div>
+    <figure class="demo">
+      <figcaption>操作練習　<span>アプリには反映されません</span></figcaption>
+      <div class="pair total">お買取金額 <button id="lock" type="button" hidden>鍵を閉じる</button></div>
+      <output id="sum" aria-live="polite">1点　40,000円</output>
+      <div id="ring">
+        <div class="pair">① K18　指輪 <b>5g</b></div>
+        <div class="counter">
+          <button type="button" id="minus" aria-label="数量を減らす" hidden>−</button>
+          <b id="number">1個</b>
+          <button type="button" id="plus" aria-label="数量を増やす" hidden>＋</button>
+        </div>
+      </div>
+      <p id="hint" aria-live="polite">0個で買取対象外、1個で元に戻ります。</p>
+    </figure>
+  </section>
+
+  <section id="adjust">
+    <div>
+      <h2>買取金額を調整する</h2>
+      <p>鍵を開け、鉛筆マークのある合計金額を押します。最終額を直接入力するか、「金額」「割合」で増減を選びます。</p>
+      <p>例では「割合」→「増額」→ 5 と入力します。調整後の <strong>42,000円</strong> を確認して「この金額に決定」を押します。</p>
+      <p class="note">再調整も元の査定額が基準です。割合による増減額は1円未満を切り捨てます。数量や相場を変えたら、再度金額を確認してください。</p>
+    </div>
+    <figure>
+      <figcaption>買取金額の調整</figcaption>
+      <div class="tabs"><span>直接入力</span><span>金額</span><b>割合</b></div>
+      <div class="tabs"><span>減額</span><b>増額</b></div>
+      <div class="pair">調整前 <b>40,000円</b></div>
+      <div class="pair">入力値 <b class="field">5%</b></div>
+      <div class="pair total">調整後 <b>42,000円</b></div>
+      <div class="key green">この金額に決定</div>
+    </figure>
+  </section>
+
+  <section id="finish">
+    <div>
+      <h2>合意した金額で取引を完了する</h2>
+      <p>編集が終わったら鍵を閉じ、点数・調整額・最終金額をお客様と確認します。相談中は「取引を完了する」を押さないでください。</p>
+      <p>合意後に「取引を完了する」→「完了する」を押します。パスコードを設定している場合は、編集の認証とは別に本人確認が必要です。</p>
+      <p class="note">確定前なら金額の編集画面で「調整前の金額に戻す」を選べます。</p>
+    </div>
+    <figure>
+      <div class="total">◆ 1点　 お買取金額<strong>42,000円</strong>調整前 40,000円　調整額 +2,000円</div>
+      <div class="key green">取引を完了する</div>
+      <div class="down">↓</div>
+      <div class="confirm"><b>取引を完了しますか？</b><div class="key blue">完了する</div></div>
+    </figure>
+  </section>
+
+  <section id="result">
+    <div>
+      <h2>買取結果をコピーする</h2>
+      <p>完了後はスタッフ用の「買取結果」に移ります。端末をスタッフの手元に戻して操作してください。</p>
+      <p>お客様にお渡しするときは<strong>「お客様ご案内文をコピー」</strong>を選び、貼り付け先と内容を確認します。社内用には紹介料や利益が含まれます。</p>
+      <p class="note">画面に表示されるのは直近の1件です。必要な記録は次の取引の前に別途保存してください。</p>
+    </div>
+    <figure>
+      <figcaption>直近の買取結果</figcaption>
+      <div class="pair">調整前 <b>40,000円</b></div>
+      <div class="pair">調整額 <b>+2,000円</b></div>
+      <div class="pair total">調整後 <b>42,000円</b></div>
+      <div class="key navy">社内集計メモをコピー</div>
+      <div class="key blue">お客様ご案内文をコピー</div>
+    </figure>
+  </section>
+
+  <section id="security">
+    <div>
+      <h2>店頭で使う前の設定</h2>
+      <p>「設定」でパスコードを設定します。対応端末ではFace IDまたはTouch IDも利用できます。計算方法と端数処理もお店のルールに合わせてください。</p>
+      <p class="note">パスコードがオフのときは灰色の鍵が開いたままです。誰でも数量と金額を変更できるので、端末の受け渡しにご注意ください。</p>
+      <p>未完了の明細はアプリの終了時に消えます。完了済みの過去の記録は端末に残り、「設定」→「データ管理」で一括削除できます。削除は取り消せません。</p>
+    </div>
+    <figure>
+      <figcaption>設定</figcaption>
+      <div class="pair">使い方ガイド <b>›</b></div>
+      <div class="pair">パスコード <b class="switch">オン</b></div>
+      <div class="pair">Face ID <b class="switch">オン</b></div>
+      <div class="pair">データ管理 <b>›</b></div>
+    </figure>
+  </section>
+  <nav class="legal-next" aria-label="関連ページ">
+    <a href="#top">目次に戻る <span>↑</span></a>
+    <a href="../../support/metalledger/">よくあるご質問・お問い合わせ <span>→</span></a>
+  </nav>
+</main>
+<footer><span>© NaMiNo Apps</span>
+  <div class="footer-links"><a href="../../privacy/metalledger/">プライバシーポリシー</a><a href="../../disclaimer/metalledger/">利用上の注意・免責事項</a></div>
+</footer>
+</body>
+</html>
