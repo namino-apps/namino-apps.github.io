@@ -1,26 +1,36 @@
-// 한 개를 제외하고 다시 넣는 연습만 제공하며 입력 상태는 저장하지 않는다.
-const byId = id => document.getElementById(id);
-const lock = byId('lock');
-const minus = byId('minus');
-const plus = byId('plus');
-let locked = false;
-let included = true;
-
-function render() {
-  lock.hidden = false;
-  lock.textContent = locked ? '鍵を開ける' : '鍵を閉じる';
-  minus.hidden = plus.hidden = locked;
-  minus.disabled = !included;
-  plus.disabled = included;
-  byId('sum').textContent = included ? '1点　40,000円' : '0点　0円';
-  byId('ring').hidden = locked && !included;
-  byId('number').textContent = included ? '1個' : '0個';
-  byId('hint').textContent = locked
-    ? (included ? '鍵を開けると数量を変更できます。' : '明細が隠れました。鍵を開けて「＋」で戻せます。')
-    : (included ? '「−」を押して指輪を外してみましょう。' : '買取対象外です。鍵を閉じてみましょう。');
+// 스크립트가 없는 환경에서는 각 촬영본을 문서 순서대로 모두 보여준다.
+for (const gallery of document.querySelectorAll('.shots')) {
+  const frames = Array.from(gallery.querySelectorAll('figure'));
+  if (frames.length < 2) continue;
+  const controls = document.createElement('div');
+  controls.className = 'shot-controls';
+  const buttons = frames.map((frame, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = frame.dataset.label;
+    button.addEventListener('click', () => show(index));
+    controls.append(button);
+    return button;
+  });
+  function show(index) {
+    frames.forEach((frame, i) => {
+      frame.hidden = i !== index;
+      buttons[i].setAttribute('aria-pressed', String(i === index));
+    });
+  }
+  for (const mark of gallery.querySelectorAll('[data-next]')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = mark.className;
+    button.style.cssText = mark.style.cssText;
+    button.setAttribute('aria-label', mark.dataset.action);
+    button.addEventListener('click', () => {
+      const index = Number(mark.dataset.next);
+      show(index);
+      buttons[index].focus({preventScroll: true});
+    });
+    mark.replaceWith(button);
+  }
+  gallery.prepend(controls);
+  show(0);
 }
-
-lock.onclick = () => { locked = !locked; render(); };
-minus.onclick = () => { included = false; render(); };
-plus.onclick = () => { included = true; render(); };
-render();
