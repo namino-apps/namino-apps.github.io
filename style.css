@@ -397,6 +397,120 @@ a:focus-visible {
   font-weight: 600;
 }
 
+/* App Store スクリーンショット・ダウンロード導線 */
+.store-showcase {
+  margin-top: 1.35rem;
+  padding: 1.1rem 1.1rem 1.2rem;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 85% 0%, rgba(169, 139, 245, 0.28) 0%, transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(87, 224, 184, 0.16) 0%, transparent 50%),
+    linear-gradient(160deg, #0d1320 0%, #161a33 100%);
+  color: #ffffff;
+}
+
+.shot-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0.2rem 0.1rem 0.6rem;
+  display: flex;
+  gap: 0.7rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.shot-strip li {
+  /* 広い画面では 5 枚が横幅に収まり、狭い画面では横スクロールになる */
+  flex: 1 0 7.2rem;
+  max-width: 9rem;
+  scroll-snap-align: start;
+}
+
+.shot-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.store-get {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Apple 公式バッジ（改変禁止・高さ 40px 以上・周囲に余白を確保） */
+.store-badge {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 0.6rem;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.store-badge:hover,
+.store-badge:focus-visible {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.store-badge img {
+  display: block;
+  width: auto;
+  height: 3.1rem;
+}
+
+.store-qr {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.store-qr img {
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 0.7rem;
+  background: #ffffff;
+  padding: 0.2rem;
+}
+
+.store-qr figcaption {
+  max-width: 6.5rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* スマホでは QR を隠し、ボタンを横幅いっぱいにする */
+@media (max-width: 640px) {
+  .store-qr {
+    display: none;
+  }
+
+  .shot-strip li {
+    flex: 0 0 8rem;
+  }
+
+  .store-get {
+    justify-content: center;
+  }
+
+  .store-get-text {
+    width: 100%;
+    text-align: center;
+  }
+
+}
+
 /* サポート一覧 & FAQ */
 .app-link {
   display: flex;
