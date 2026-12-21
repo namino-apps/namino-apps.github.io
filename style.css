@@ -409,6 +409,14 @@ a:focus-visible {
   color: #ffffff;
 }
 
+/* 貴金属買取電卓はアプリのゴールドに合わせる */
+.theme-gold .store-showcase {
+  background:
+    radial-gradient(circle at 85% 0%, rgba(234, 202, 139, 0.3) 0%, transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(25, 78, 128, 0.45) 0%, transparent 55%),
+    linear-gradient(160deg, var(--ink-deep) 0%, #14284a 100%);
+}
+
 .shot-strip {
   list-style: none;
   margin: 0;
@@ -423,10 +431,15 @@ a:focus-visible {
 }
 
 .shot-strip li {
-  /* 広い画面では 5 枚が横幅に収まり、狭い画面では横スクロールになる */
+  /* 広い画面では横幅に収まり、狭い画面では横スクロールになる */
   flex: 1 0 7.2rem;
   max-width: 9rem;
   scroll-snap-align: start;
+}
+
+/* 6 枚あるカードでも広い画面では 1 行に収める */
+.theme-gold .shot-strip li {
+  flex-basis: 6rem;
 }
 
 .shot-strip img {
@@ -496,7 +509,8 @@ a:focus-visible {
     display: none;
   }
 
-  .shot-strip li {
+  .shot-strip li,
+  .theme-gold .shot-strip li {
     flex: 0 0 8rem;
   }
 
