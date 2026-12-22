@@ -1,0 +1,26 @@
+---
+layout: base
+---
+{%- comment -%} 사용 가이드. 목차는 본문 파일의 steps, 화면 사진은 shot.html과 guide.js가 맡는다. {%- endcomment -%}
+{%- include context.html -%}
+<div class="hero">
+  {% include art.html %}
+  <span class="eyebrow">{{ page.eyebrow | default: copy.name }}</span>
+  <h1>{{ page.heading }}</h1>
+  <p>{{ page.lead }}</p>
+  <a class="button button-gold" href="#{{ page.steps[0][0] }}">{{ page.start }} <span aria-hidden="true">↓</span></a>
+</div>
+{% if page.notice %}<p class="note">{{ page.notice }}</p>{% endif %}
+<div class="guide">
+  <nav class="steps" id="steps" aria-label="{{ ui.steps }}">
+    <strong>{{ ui.steps }}</strong>
+    {%- for step in page.steps %}
+    <a href="#{{ step[0] }}">{{ step[1] }}</a>
+    {%- endfor %}
+  </nav>
+  <div class="chapters prose">
+{{ content }}
+  </div>
+</div>
+<p class="to-top"><a href="#steps">{{ ui.back_to_top }} <span aria-hidden="true">↑</span></a></p>
+<script src="/assets/guide.js" defer></script>

@@ -1,0 +1,26 @@
+---
+layout: base
+---
+{%- comment -%} 개인정보・건강정보・면책 문서. 본문의 h2마다 카드 하나로 나눈다. {%- endcomment -%}
+{%- include context.html -%}
+{%- assign day = page.date | date: ui.date_format -%}
+<div class="hero">
+  {% include art.html %}
+  <span class="eyebrow">{{ copy.name }}</span>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.lead %}<p>{{ page.lead }}</p>{% endif %}
+  <div class="hero-foot">
+    <span class="chip">{% include icon.html name='date' %}{{ ui.date | replace: '%date', day }}</span>
+    <a class="chip" href="/{{ lang }}/{{ app.id }}/support/#contact">{% include icon.html name='mail' %}{{ ui.contact }}</a>
+    {% if page.note %}<p>{{ page.note }}</p>{% endif %}
+  </div>
+</div>
+{%- assign sections = content | split: '<h2' -%}
+{%- for section in sections -%}
+{%- assign body = section | strip -%}
+{%- if body != '' %}
+<section class="panel prose">
+{% unless forloop.first %}<h2{% endunless %}{{ section | rstrip }}
+</section>
+{%- endif -%}
+{%- endfor %}

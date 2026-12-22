@@ -1,0 +1,126 @@
+---
+layout: guide
+title: 使い方ガイド
+heading: iPadで始める買取査定
+eyebrow: '貴金属買取電卓　／　無料版'
+lead: 'iPadを横向きにして、K18の指輪を1点査定してみましょう。<br>オレンジの枠が押す場所です。画面を切り替えて、操作の前後を見比べられます。'
+start: 最初から見る
+shots: metalledger/guide/ja
+steps:
+  - [rates, 相場を入力する]
+  - [manual, 自動で入った単価を直す]
+  - [entry, 品物を追加する]
+  - [check, お客様に提示する]
+  - [zero, 鍵を開けて数量を変える]
+  - [finish, 取引を完了する]
+  - [result, 結果をコピーする]
+  - [security, パスコードを設定する]
+redirect_from: /guide/metalledger/
+---
+<section id="rates">
+<div>
+<h2>当日の相場を入れる</h2>
+<p>左メニューの「相場・単価表」を開きます。表の左側に、取引先から確認した当日の単価を<strong>1gあたりの円</strong>で入力します。表の下の「相場と全明細に反映」を押します。</p>
+<p>例では、K18の単価10,000円に掛け率80%を適用し、1gあたり8,000円になります。</p>
+<p class="note">「相場と全明細に反映」を押すと、入力済みの査定明細も新しい単価で計算されます。</p>
+</div>
+<div class="shots">
+{% include shot.html image="rates" label="単価を入力" mark="left:30.28%;top:38.97%;width:24.17%;height:5.35%" caption="左メニューの「相場・単価表」を開きます。金の地金相場を入れるときは「地金相場」の金の金額欄を押します。" %}
+{% include shot.html image="apply" label="表の下で反映" mark="left:14.44%;top:90.46%;width:84.44%;height:6.11%" caption="表の一番下までスクロールし、「相場と全明細に反映」を押します。" %}
+</div>
+</section>
+
+<section id="manual">
+<div>
+<h2>自動で入った単価を直す</h2>
+<p>「基準」の単価を変えると、同じ金属の「概算」が更新されます。取引先の単価と違うときは、<strong>「概算」の行の金額欄</strong>をタップして入力し直します。</p>
+<p>表示が「固定」に変わります。以後は基準を変えても、この行には手入力の値が残ります。確認したら表の下で「相場と全明細に反映」を押します。</p>
+<p class="note"><strong>概算に戻すには</strong><br>品位の横の「固定」をタップし、「概算（…）に戻す」を選んでから反映します。</p>
+</div>
+<div class="shots">
+{% include shot.html image="manual" label="概算を書き換える" mark="left:43.89%;top:38.97%;width:10.56%;height:6.11%" next="1" action="手入力後の画面を見る" caption="金スクラップのK18の行まで下へスクロールします。左側の金額欄を押して10,000円を入力します。" %}
+{% include shot.html image="fixed" label="固定を確認" mark="left:15.00%;top:39.35%;width:5.83%;height:5.73%" caption="入力後はK18の下に「固定」と表示されます。概算に戻すときは、この「固定」を押して戻す操作を選びます。" %}
+{% include shot.html image="apply" label="変更を反映" mark="left:14.44%;top:90.46%;width:84.44%;height:6.11%" caption="変更を査定に使うには、表の一番下で「相場と全明細に反映」を押します。" %}
+</div>
+</section>
+
+<section id="entry">
+<div>
+<h2>指輪の重さを入力する</h2>
+<p>左メニューで「査定・計算」を開き、K18を選びます。はかりで量った<strong>1個分の重量</strong>を入力します。品名候補を押すと名前が入力欄の末尾に入ります。必要に応じて文字を編集し、「明細に追加」を押します。</p>
+<p>同じ品位でも重さが違う場合は、別の明細にします。同じ重さの品物だけ、数量を増やします。</p>
+<p class="note">品名はお客様にも見えます。氏名、連絡先、社内メモは入力しないでください。</p>
+</div>
+<div class="shots">
+{% include shot.html image="entry" label="重さを入力" mark="left:15.28%;top:64.15%;width:40.00%;height:6.11%" caption="左メニューで「査定・計算」を開き、中央の入力欄でK18を選びます。「重量」に指輪1個分の5gを入力します。" %}
+{% include shot.html image="add" label="明細に追加" mark="left:15.28%;top:88.56%;width:40.00%;height:5.73%" next="2" action="追加した明細を見る" caption="中央の入力欄を下にスクロールします。品名と金額を確認し、「明細に追加」を押します。" %}
+{% include shot.html image="check" label="追加後の明細" mark="left:58.33%;top:30.95%;width:39.44%;height:23.65%" caption="右側の「査定明細」に指輪が1行追加され、右上に合計40,000円が表示されます。" %}
+</div>
+</section>
+
+<section id="check">
+<div>
+<h2>明細を確認して提示する</h2>
+<p>「査定明細」で品位・重量・数量を照合します。例では 8,000円 × 5g で <strong>40,000円</strong> です。</p>
+<p>相場の更新日と反映状況を確認し、「お客様に提示」を押します。お客様用の画面に切り替わってから端末をお見せください。</p>
+<p class="note">入力を間違えたら、スタッフ画面で行を左にスワイプし、ごみ箱を押して削除を確定します。</p>
+</div>
+<div class="shots">
+{% include shot.html image="check" label="お客様に提示" mark="left:0.56%;top:85.51%;width:12.22%;height:10.30%" next="1" action="お客様画面を見る" caption="右の査定明細を確認し、左メニューの一番下にある緑の「お客様に提示」を押します。" %}
+{% include shot.html image="guest" label="提示後の画面" mark="left:66.39%;top:3.49%;width:23.33%;height:16.03%" caption="スタッフ用の左メニューが消えます。右上の金額と中央の品物をお客様にお見せください。" %}
+</div>
+</section>
+
+<section id="zero">
+<div>
+<h2>売らない品物を一時的に外す</h2>
+<p>お買取金額の横の鍵をタップして認証すると、各品物に「−」「＋」が現れます。売らない品物は「−」で<strong>0個</strong>にします。鍵を閉じると、その品物は表示されません。</p>
+<p>再び売る場合は鍵を開けて「＋」を押します。品名や重量を入力し直す必要はありません。</p>
+<p class="note">0個の品物は記録やコピーに含まれません。全品が0個のときは取引を完了できません。</p>
+</div>
+<div class="shots">
+{% include shot.html image="guest" label="鍵を開ける" mark="left:84.17%;top:3.49%;width:4.44%;height:6.11%" next="1" action="認証後の数量ボタンを見る" caption="パスコードを設定している場合は、右上の「お買取金額」の横の鍵を押して認証します。枠を押すと認証後の画面に進みます。" %}
+{% include shot.html image="edit" label="数量を減らす" mark="left:73.61%;top:38.20%;width:4.44%;height:6.11%" next="2" action="数量を0個にする" caption="明細右側に「−」「＋」が現れます。「−」を押して、この指輪を0個にします。" %}
+{% include shot.html image="zero" label="0個で鍵を閉じる" mark="left:84.17%;top:3.49%;width:4.44%;height:6.11%" next="3" action="0個のまま鍵を閉じる" caption="合計は0円になり、編集中は指輪の行が残ります。右上の鍵を閉じてみましょう。" %}
+{% include shot.html image="hidden" label="非表示を確認" mark="left:84.17%;top:3.49%;width:4.44%;height:6.11%" next="4" action="再び鍵を開ける" caption="鍵を閉じると0個の行が隠れます。もう一度鍵を開けると、同じ指輪を戻せます。" %}
+{% include shot.html image="zero" label="元に戻す" mark="left:82.50%;top:40.87%;width:4.44%;height:6.11%" next="1" action="数量を1個に戻す" caption="明細右側の「＋」を押すと1個に戻ります。品名と重量はそのままです。" %}
+</div>
+</section>
+
+<section id="finish">
+<div>
+<h2>合意した金額で取引を完了する</h2>
+<p>編集が終わったら鍵を閉じ、点数とお買取金額をお客様と確認します。相談中は「取引を完了する」を押さないでください。</p>
+<p>合意後に「取引を完了する」→「完了する」を押します。パスコードを設定している場合は、編集の認証とは別に本人確認が必要です。</p>
+<p class="note">確認画面が出たら、お客様から端末を受け取ってスタッフが確定します。</p>
+</div>
+<div class="shots">
+{% include shot.html image="guest" label="取引を完了する" mark="left:50.28%;top:90.08%;width:39.72%;height:6.11%" next="1" action="完了前の確認画面を見る" caption="お客様と金額を確認して端末を受け取り、右下の「取引を完了する」を押します。" %}
+{% include shot.html image="confirm" label="点数と金額を確認" mark="left:50.00%;top:55.75%;width:13.33%;height:6.11%" caption="中央の確認画面で1点・40,000円を照合し、「完了する」を押します。パスコードを設定している場合は、続いて認証します。" %}
+</div>
+</section>
+
+<section id="result">
+<div>
+<h2>買取結果をコピーする</h2>
+<p>完了後はスタッフ用の「買取結果」に移ります。端末をスタッフの手元に戻して操作してください。</p>
+<p>お客様にお渡しするときは<strong>「お客様ご案内文をコピー」</strong>を選び、貼り付け先と内容を確認します。社内用には紹介料や利益が含まれます。</p>
+<p class="note">画面に表示されるのは直近の1件です。必要な記録は次の取引の前に別途保存してください。</p>
+</div>
+<div class="shots">
+{% include shot.html image="result" label="ご案内文をコピー" mark="left:14.44%;top:48.88%;width:41.39%;height:6.11%" caption="スタッフ画面に戻ります。中央の青い「お客様ご案内文をコピー」を押すと、お客様に渡す文章をコピーできます。" %}
+</div>
+</section>
+
+<section id="security">
+<div>
+<h2>店頭で使う前の設定</h2>
+<p>「設定」でパスコードを設定します。対応端末ではFace IDまたはTouch IDも利用できます。計算方法と端数処理もお店のルールに合わせてください。</p>
+<p class="note">パスコードがオフのときは灰色の鍵が開いたままです。誰でも数量を変更できるので、端末の受け渡しにご注意ください。</p>
+<p>未完了の明細はアプリの終了時に消えます。完了済みの過去の記録は端末に残り、「設定」→「データ管理」で一括削除できます。削除は取り消せません。</p>
+</div>
+<div class="shots">
+{% include shot.html image="settings" label="ロックと認証を開く" mark="left:27.50%;top:16.46%;width:58.33%;height:9.54%" next="1" action="パスコードの設定を表示" caption="左メニューの「設定」を開き、「セキュリティ」の「ロックと認証」を押します。" %}
+{% include shot.html image="passcode" label="パスコードを設定" mark="left:79.44%;top:27.14%;width:6.11%;height:5.35%" caption="展開された「パスコード」の右端のスイッチを押し、画面に従って番号を登録します。" %}
+</div>
+</section>

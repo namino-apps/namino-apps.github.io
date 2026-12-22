@@ -1,0 +1,4 @@
+# 언어 메뉴에 나오는 순서. 새 언어는 여기 한 줄을 더하고 _data/text와 본문 파일을 만든다.
+- { code: ja, name: 日本語 }
+- { code: en, name: English }
+- { code: ko, name: 한국어 }

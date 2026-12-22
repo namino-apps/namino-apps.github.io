@@ -1,0 +1,51 @@
+# English 화면의 공통 문구와 앱 소개. 다른 언어 파일과 항목이 같아야 한다.
+site:
+  title: NaMiNo Apps | Apps and support
+  leads:
+    - We make easy-to-use apps that take a little effort out of your day.
+    - From specialist calculations at the shop counter to keeping an eye on air pressure and how you feel, our tools are simple enough to use right away.
+  apps_heading: Apps
+  apps_sub: iPhone and iPad apps
+ui:
+  separator: " | "
+  language: Language
+  language_note: Your language choice is saved only in this browser.
+  home: Home
+  contact: Contact support
+  related: Related pages
+  details: About the app
+  app_languages: App languages
+  released: Available
+  released_elsewhere: Available in Japan
+  store_alt: Download on the App Store
+  screenshots: "%app screenshots"
+  date: Effective %date
+  date_format: "%B %-d, %Y"
+  faq: FAQ
+  steps: Find a step
+  back_to_top: Back to contents
+  mail_subject: "%app feedback"
+  mail_prompt: "Please write your question or issue here:"
+  moved: This page has moved.
+stores: { ja: App Store in Japan, ko: App Store in Korea, en: App Store }
+pages:
+  guide: Step by step
+  support: How to use & contact
+  privacy: Your data
+  health: Health data
+  disclaimer: Before you use the app
+apps:
+  metalledger:
+    name: Precious Metal Buying Calculator
+    desc: Works out buying prices from the day’s rates and weights of gold, platinum and other metals. Shop staff can switch between an appraisal screen for themselves and a screen that shows the customer the price. The app is in Japanese, where its name is 貴金属買取電卓.
+    pills: ["Bullion, K24 to K9, platinum and silver", Automatic buying rate and referral fee, Passcode lock for the customer screen]
+    store_lead: Available on the App Store in Japan. The app is in Japanese only.
+    guide_lead: Follows one ring from entering the day’s rates to checking the result. Menu names are given in Japanese with their meaning in English.
+    guide_for: iPad
+    shots: [Entering the day’s rates, Choosing a buying rate and checking unit prices, Appraising one item at a time by purity and weight, Checking the buying price and profit at a glance, Showing the customer the price and items, Checking the latest transaction]
+  barohead:
+    name: BaroNami
+    desc: See how air pressure is changing where you are, or at places you save, on a forecast graph up to 7 days ahead. Alerts and widgets tell you when a big change is coming, and you can look back at your headache log next to the pressure.
+    pills: [Pressure forecast up to 7 days ahead, Pressure drop alerts and widgets, Headache log next to pressure]
+    store_lead: Pressure change alerts and a headache diary
+    shots: [Seeing on a graph when air pressure will drop, Checking the pressure around a logged headache, Logging a headache with a pain level and tags, Looking back at headache days on a calendar, Choosing when a pressure drop triggers an alert]

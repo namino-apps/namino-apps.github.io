@@ -1,0 +1,6 @@
+{%- comment -%} 제목 카드의 배경 그림. 앱의 theme에 따라 보석이나 물결을 그린다. {%- endcomment -%}
+{%- if app.theme == 'gold' -%}
+<svg class="art art-gem" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 32 26 5h68l22 27-56 54zM4 32h112M26 5l10 27L60 5l24 27L94 5M36 32l24 54 24-54"/></svg>
+{%- else -%}
+<svg class="art art-wave" viewBox="0 0 800 95" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 58C120 14 240 14 360 54S620 94 800 42" stroke="#a98bf5" stroke-width="3"/><path d="M0 78C150 42 270 46 400 74S660 86 800 62" stroke="#57e0b8" stroke-width="2.2"/>{% unless app %}<path d="M0 44C140 4 260 18 390 48S650 82 800 26" stroke="#eaca8b" stroke-width="2.2"/>{% endunless %}</svg>
+{%- endif -%}

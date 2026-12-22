@@ -1,0 +1,14 @@
+{%- comment -%}
+언어가 없는 주소(/ 와 예전의 /privacy/barohead/ 등)에서 알맞은 언어로 보낸다.
+전에 메뉴에서 고른 언어 → 브라우저의 첫 번째 언어 → 기본 언어 순서다. 하위 페이지에서는 자동으로 바꾸지 않는다.
+{%- endcomment -%}
+<script>
+(function () {
+  var codes = {{ site.data.languages | map: 'code' | jsonify }}, saved = null;
+  try { saved = localStorage.getItem('language'); } catch (e) { /* 저장을 막은 브라우저 */ }
+  var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  var wanted = codes.indexOf(saved) >= 0 ? saved : first.toLowerCase().split(/[-_]/)[0];
+  var code = codes.indexOf(wanted) >= 0 ? wanted : {{ site.fallback_language | jsonify }};
+  location.replace('/' + code + '/{{ page.target }}' + location.search + location.hash);
+})();
+</script>

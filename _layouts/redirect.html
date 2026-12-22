@@ -1,0 +1,22 @@
+{%- comment -%} 예전 주소에서 새 주소로 이어 주는 화면. #contact 같은 위치도 함께 넘긴다. 스크립트가 꺼져 있으면 meta와 링크로 이동한다. {%- endcomment -%}
+{%- assign target = page.redirect.to | remove_first: site.url | remove_first: site.baseurl -%}
+{%- assign code = target | split: '/' | slice: 1 | first -%}
+<!doctype html>
+<html lang="{{ code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ site.title }}</title>
+<link rel="canonical" href="{{ site.url }}{{ target }}">
+<script>location.replace({{ target | jsonify }} + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url={{ target }}"></noscript>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="page-choose">
+<main class="choose">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.data.text[code].ui.moved }}</p>
+  <nav><a href="{{ target }}">{{ target }}</a></nav>
+</main>
+</body>
+</html>

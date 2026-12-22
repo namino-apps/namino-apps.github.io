@@ -1,0 +1,53 @@
+{%- comment -%} 모든 언어별 페이지의 공통 틀: 머리말, 언어 메뉴, 바닥글과 검색엔진 정보 {%- endcomment -%}
+{%- include context.html -%}
+{%- assign path = page.url | remove_first: '/' | remove_first: lang -%}
+{%- if app and key -%}{%- capture title %}{{ page.title | escape }}{{ ui.separator }}{{ copy.name }}{{ ui.separator }}{{ site.title }}{% endcapture -%}
+{%- elsif app -%}{%- capture title %}{{ copy.name }}{{ ui.separator }}{{ site.title }}{% endcapture -%}
+{%- else -%}{%- assign title = text.site.title -%}{%- endif -%}
+{%- assign description = copy.desc | default: text.site.leads[0] | escape -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f1c38">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{% if page.archive %}<meta name="robots" content="noindex">
+{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% for item in site.data.languages %}{% assign target = '/' | append: item.code | append: path %}{% assign found = site.pages | where: 'url', target | first %}{% if found %}<link rel="alternate" hreflang="{{ item.code }}" href="{{ site.url }}{{ target }}">
+{% if item.code == site.fallback_language and app %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ target }}">
+{% endif %}{% endif %}{% endfor %}{% unless app %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+{% endunless %}{% endif %}<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ site.url }}/assets/{{ app.id | default: 'barohead' }}/icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/{% if app %}{{ app.id }}/icon.png{% else %}logo.svg{% endif %}">
+<script src="/assets/site.js" defer></script>
+</head>
+<body id="top" class="page-{{ page.layout }}{% if app %} theme-{{ app.theme }}{% endif %}">
+<header class="top">
+  <a class="brand" href="/{{ lang }}/{% if app %}{{ app.id }}/{% endif %}">
+    <img src="/assets/{% if app %}{{ app.id }}/icon.png{% else %}logo.svg{% endif %}" alt="" width="36" height="36">
+    <span>{{ copy.name | default: site.title }}</span>
+  </a>
+  <div class="top-links">
+    {% include languages.html %}
+    {%- if app %}
+    <a class="pill-link" href="/{{ lang }}/">{{ ui.home }}</a>
+    {%- endif %}
+  </div>
+</header>
+<main{% if key %} id="{{ key }}"{% endif %}>
+{{ content }}
+{%- if app %}
+{% include related.html %}
+{%- endif %}
+</main>
+<footer>
+  <span>© {{ site.title }}</span>
+  <span>{{ ui.language_note }}</span>
+</footer>
+</body>
+</html>

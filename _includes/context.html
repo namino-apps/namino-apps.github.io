@@ -1,0 +1,10 @@
+{%- comment -%} 주소 /언어/앱/페이지/ 에서 지금 페이지의 언어, 앱과 문구를 찾는다. 모든 레이아웃이 처음에 부른다. {%- endcomment -%}
+{%- assign parts = page.url | split: '/' -%}
+{%- assign lang = parts[1] -%}
+{%- assign text = site.data.text[lang] -%}
+{%- assign ui = text.ui -%}
+{%- assign app = nil -%}
+{%- if parts[2] -%}{%- assign app = site.data.apps | where: 'id', parts[2] | first -%}{%- endif -%}
+{%- assign key = parts[3] -%}
+{%- assign copy = nil -%}
+{%- if app -%}{%- assign copy = text.apps[app.id] -%}{%- endif -%}

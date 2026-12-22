@@ -1,0 +1,67 @@
+# 2026년 12월에 주소를 언어별로 바꾸기 전까지 공개했던 주소. 출시된 앱과 App Store가 지금도 쓰므로 지우지 않는다.
+# 왼쪽은 예전 주소, 오른쪽은 이어질 새 주소다. choose는 방문자의 언어로 보내는 주소다.
+# _tools/check.rb가 이 목록대로 이동하는지 검사한다.
+pages:
+  /: choose
+  /support/: choose
+  /privacy/barohead/: choose barohead/privacy/
+  /support/barohead/: choose barohead/support/
+  /disclaimer/barohead/: choose barohead/disclaimer/
+  /privacy/barohead/ja/: /ja/barohead/privacy/
+  /privacy/barohead/ko/: /ko/barohead/privacy/
+  /privacy/barohead/en/: /en/barohead/privacy/
+  /support/barohead/ja/: /ja/barohead/support/
+  /support/barohead/ko/: /ko/barohead/support/
+  /support/barohead/en/: /en/barohead/support/
+  /disclaimer/barohead/ja/: /ja/barohead/disclaimer/
+  /disclaimer/barohead/ko/: /ko/barohead/disclaimer/
+  /disclaimer/barohead/en/: /en/barohead/disclaimer/
+  /health/barohead/ja/: /ja/barohead/health/
+  /health/barohead/ko/: /ko/barohead/health/
+  /health/barohead/en/: /en/barohead/health/
+  /guide/metalledger/: /ja/metalledger/guide/
+  /guide/metalledger/ko/: /ko/metalledger/guide/
+  /privacy/metalledger/: /ja/metalledger/privacy/
+  /privacy/metalledger/ko/: /ko/metalledger/privacy/
+  /support/metalledger/: /ja/metalledger/support/
+  /support/metalledger/ko/: /ko/metalledger/support/
+  /disclaimer/metalledger/: /ja/metalledger/disclaimer/
+  /disclaimer/metalledger/ko/: /ko/metalledger/disclaimer/
+  /privacy/barohead/ko/2026-12-16.html: /ko/barohead/privacy/2026-12-16/
+
+# 내용 그대로 예전 주소에서 열려야 하는 파일(_legacy에 원본이 있다)
+files:
+  - /guide/metalledger/guide.css
+  - /guide/metalledger/guide.js
+  - /guide/metalledger/screens/add.webp
+  - /guide/metalledger/screens/apply.webp
+  - /guide/metalledger/screens/check.webp
+  - /guide/metalledger/screens/confirm.webp
+  - /guide/metalledger/screens/edit.webp
+  - /guide/metalledger/screens/entry.webp
+  - /guide/metalledger/screens/fixed.webp
+  - /guide/metalledger/screens/guest.webp
+  - /guide/metalledger/screens/hidden.webp
+  - /guide/metalledger/screens/manual.webp
+  - /guide/metalledger/screens/passcode.webp
+  - /guide/metalledger/screens/rates.webp
+  - /guide/metalledger/screens/result.webp
+  - /guide/metalledger/screens/settings.webp
+  - /guide/metalledger/screens/zero.webp
+  - /style.css
+  - /support/barohead/app-store-badge-en.svg
+  - /support/barohead/app-store-badge-ja.svg
+  - /support/barohead/app-store-badge-ko.svg
+  - /support/barohead/icon.png
+  - /support/barohead/screens/01-home.webp
+  - /support/barohead/screens/02-detail.webp
+  - /support/barohead/screens/03-entry.webp
+  - /support/barohead/screens/04-calendar.webp
+  - /support/barohead/screens/05-alert.webp
+  - /support/metalledger/icon.png
+  - /support/metalledger/screens/01-rates.webp
+  - /support/metalledger/screens/02-prices.webp
+  - /support/metalledger/screens/03-entry.webp
+  - /support/metalledger/screens/04-detail.webp
+  - /support/metalledger/screens/05-customer.webp
+  - /support/metalledger/screens/06-result.webp

@@ -1,0 +1,14 @@
+{%- comment -%} 모든 페이지 위쪽의 언어 메뉴. 같은 페이지의 다른 언어로 간다. 그 언어에 페이지가 없으면 앱 소개로 간다. {%- endcomment -%}
+<nav class="languages" aria-label="{{ ui.language }}">
+  <span class="globe">{% include icon.html name='globe' %}</span>
+  {%- for item in site.data.languages -%}
+    {%- assign target = '/' | append: item.code | append: '/' -%}
+    {%- if app -%}{%- assign target = target | append: app.id | append: '/' -%}{%- endif -%}
+    {%- if key -%}
+      {%- assign same = target | append: key | append: '/' -%}
+      {%- assign found = site.pages | where: 'url', same | first -%}
+      {%- if found -%}{%- assign target = same -%}{%- endif -%}
+    {%- endif -%}
+  <a href="{{ target }}" lang="{{ item.code }}" hreflang="{{ item.code }}" data-language="{{ item.code }}"{% if item.code == lang %} aria-current="page"{% endif %}>{{ item.name }}</a>
+  {%- endfor %}
+</nav>

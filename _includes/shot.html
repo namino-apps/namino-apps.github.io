@@ -1,0 +1,8 @@
+{%- comment -%} 사용 가이드의 화면 사진 한 장. mark는 누를 곳의 위치, next는 눌렀을 때 보여 줄 사진 번호(0부터)다. {%- endcomment -%}
+<figure data-label="{{ include.label }}">
+<div class="shot">
+<img src="/assets/{{ page.shots }}/{{ include.image }}.webp" width="1800" height="1311" loading="lazy" alt="{{ include.caption }}">
+<i class="mark" aria-hidden="true" style="{{ include.mark }}"{% if include.next %} data-next="{{ include.next }}" data-action="{{ include.action }}"{% endif %}></i>
+</div>
+<figcaption>{{ include.caption }}</figcaption>
+</figure>

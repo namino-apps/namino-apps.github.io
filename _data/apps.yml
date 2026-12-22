@@ -1,0 +1,37 @@
+# 앱마다 바뀌지 않는 정보. 언어별 문구는 _data/text에 둔다.
+#   theme      : 색과 배경 그림(assets/site.css의 theme-…)
+#   mail_tag   : 문의 메일 제목 앞의 앱 구분
+#   languages  : 출시된 앱이 지원하는 언어
+#   pages      : 메뉴에 나오는 순서. 파일은 언어/앱/페이지.html
+#   store      : 언어별 App Store 주소. 없는 언어에서는 store_default의 스토어를 지역과 함께 보여 준다.
+#   screens    : 언어별 스크린샷 폴더. 없는 언어에서는 스크린샷을 숨긴다.
+- id: metalledger
+  theme: gold
+  mail_tag: MetalLedger
+  platform: iPhone・iPad
+  languages: [ja]
+  pages: [guide, support, privacy, disclaimer]
+  store:
+    ja: https://apps.apple.com/jp/app/id6847201492
+  store_default: ja
+  screens:
+    ja: ja
+    en: ja
+  shots: [01-rates, 02-prices, 03-entry, 04-detail, 05-customer, 06-result]
+
+- id: barohead
+  theme: wave
+  mail_tag: BaroHead
+  platform: iPhone
+  languages: [ja, ko, en]
+  pages: [support, privacy, health, disclaimer]
+  store:
+    ja: https://apps.apple.com/jp/app/id6848453290
+    ko: https://apps.apple.com/kr/app/id6848453290
+    en: https://apps.apple.com/us/app/id6848453290
+  store_default: en
+  screens:
+    ja: ja
+    ko: ko
+    en: en
+  shots: [01-home, 02-detail, 03-entry, 04-calendar, 05-alert]

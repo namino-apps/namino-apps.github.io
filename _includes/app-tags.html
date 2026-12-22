@@ -1,0 +1,6 @@
+{%- comment -%} 앱 이름 위의 기기, 앱 지원 언어와 출시 상태 표시 {%- endcomment -%}
+<p class="tags">
+  <span class="tag">{{ item.platform }}</span>
+  <span class="tag tag-language" title="{{ ui.app_languages }}">{% include icon.html name='globe' %}{% for code in item.languages %}{% assign name = site.data.languages | where: 'code', code | first %}{% unless forloop.first %}・{% endunless %}<span lang="{{ code }}">{{ name.name }}</span>{% endfor %}</span>
+  <span class="tag tag-status">{% if item.store[lang] %}{{ ui.released }}{% else %}{{ ui.released_elsewhere }}{% endif %}</span>
+</p>

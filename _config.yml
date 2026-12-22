@@ -1,0 +1,22 @@
+# GitHub Pages가 푸시할 때마다 이 설정으로 사이트를 만든다. 저장소 설정은 바꾸지 않아도 된다.
+title: NaMiNo Apps
+url: https://namino-apps.github.io
+email: namino.apps@gmail.com
+# 방문자의 언어를 지원하지 않을 때 보여 줄 언어(_data/languages.yml의 code)
+fallback_language: en
+
+# 파일 ko/metalledger/privacy.html → 주소 /ko/metalledger/privacy/
+permalink: pretty
+
+# 기존 주소를 새 주소로 이어 주는, GitHub Pages가 기본 지원하는 기능
+plugins: [jekyll-redirect-from]
+redirect_from:
+  json: false
+
+# 예전 주소로 직접 열리던 이미지 등을 원래 위치에 그대로 내보낸다.
+collections:
+  legacy:
+    output: true
+    permalink: /:path
+
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

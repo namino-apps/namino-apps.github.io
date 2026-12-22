@@ -1,0 +1,19 @@
+---
+layout: base
+---
+{%- comment -%} 앱 소개 화면. 문구와 스토어 정보는 모두 _data에서 읽는다. {%- endcomment -%}
+{%- include context.html -%}
+{%- assign item = app -%}{%- assign item_copy = copy -%}
+<div class="hero">
+  {% include art.html %}
+  <div class="app-head">
+    <img src="/assets/{{ app.id }}/icon.png" alt="" width="88" height="88">
+    <div>
+      {% include app-tags.html %}
+      <h1>{{ copy.name }}</h1>
+    </div>
+  </div>
+  <p>{{ copy.desc }}</p>
+  <ul class="pills">{% for pill in copy.pills %}<li>{{ pill }}</li>{% endfor %}</ul>
+</div>
+{% include store.html %}

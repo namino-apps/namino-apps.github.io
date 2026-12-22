@@ -1,0 +1,217 @@
+/* NaMiNo Apps 홈페이지 전체의 디자인. 색과 간격은 아래 변수에서 고친다. */
+:root {
+  color-scheme: light;
+  --ink: #12243d;
+  --body: #243b53;
+  --muted: #4b6178;
+  --blue: #194e80;
+  --blue-soft: #eaf1f8;
+  --bg: #f4f6f9;
+  --surface: #fff;
+  --line: #d8e1ea;
+  --gold: #eaca8b;
+  --gold-soft: #fbf3e2;
+  --mint: #57e0b8;
+  /* 앱마다 바뀌는 색: 제목 카드 배경, 강조선, 표시 */
+  --hero: linear-gradient(135deg, #0b1629, #0f1e38 58%, #183561);
+  --accent: var(--gold);
+  --accent-deep: #85590d;
+  --accent-soft: var(--gold-soft);
+  --radius: 1.5rem;
+  --radius-small: 1rem;
+  --shadow: 0 4px 18px rgba(15, 30, 56, .06);
+  --shadow-lift: 0 14px 34px rgba(15, 30, 56, .12);
+  --touch: 2.75rem; /* 손가락으로 누르는 곳의 최소 높이(44px) */
+}
+
+.theme-gold { --hero: linear-gradient(120deg, #142941 30%, #194e80); --accent: #dfb660; }
+.theme-wave { --hero: linear-gradient(135deg, #0d1320, #191c3a 62%, #2b2458); --accent: #a98bf5; --accent-deep: #5b3fb0; --accent-soft: #f3effe; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 106.25%/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+/* 언어마다 글꼴과 줄바꿈을 맞춘다. 한국어는 낱말 중간에서 줄을 나누지 않는다. */
+:lang(ja) { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; line-break: strict; }
+:lang(ko) { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; word-break: keep-all; }
+
+.top, main, footer { width: min(54rem, 91%); margin-inline: auto; }
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.4; text-wrap: balance; }
+p { text-wrap: pretty; }
+img { max-width: 100%; }
+a { color: var(--blue); text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid #b87b13; outline-offset: 3px; border-radius: .4rem; }
+.icon { width: 1.05em; height: 1.05em; flex: none; }
+
+/* 모든 페이지 위쪽: 앱 이름과 언어 메뉴 */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1rem; padding: 1.2rem 0; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; min-height: var(--touch); color: var(--ink); font-size: 1.08rem; font-weight: 800; line-height: 1.35; text-decoration: none; }
+.brand img { border-radius: 24%; box-shadow: var(--shadow); flex: none; }
+.top-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.languages, .pill-link { display: inline-flex; align-items: center; min-height: var(--touch); border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: .86rem; font-weight: 700; }
+.languages { padding: .2rem; }
+.languages .globe { display: inline-flex; padding: 0 .25rem 0 .55rem; color: var(--muted); }
+.languages a { display: inline-flex; align-items: center; min-height: 2.35rem; padding: 0 .8rem; border-radius: 99px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.languages a[aria-current] { background: #0f1e38; color: #fff; }
+.languages a:not([aria-current]):hover { background: var(--blue-soft); color: var(--blue); }
+.pill-link { padding: 0 1rem; color: var(--ink); text-decoration: none; }
+.pill-link:hover { border-color: var(--blue); color: var(--blue); }
+
+/* 제목 카드: 첫 화면, 앱 소개와 문서가 같은 모양을 쓴다. */
+.hero { position: relative; overflow: hidden; isolation: isolate; padding: clamp(1.5rem, 5vw, 2.8rem); border-bottom: 4px solid var(--accent); border-radius: var(--radius); background: var(--hero); color: #fff; box-shadow: var(--shadow-lift); }
+.hero > * + * { margin-top: .75rem; }
+/* 물결 그림이 글자와 겹치지 않게 아래를 비운다. */
+.hero:has(> .art-wave) { padding-bottom: 5.6rem; }
+.hero h1 { font-size: clamp(1.45rem, 5vw, 2.2rem); }
+.hero p { max-width: 40rem; color: rgba(255, 255, 255, .9); }
+.hero a:not(.button):not(.chip) { color: var(--gold); }
+.eyebrow { display: inline-block; padding: .15rem .8rem; border: 1px solid rgba(234, 202, 139, .4); border-radius: 99px; background: rgba(11, 22, 41, .35); color: var(--gold); font-size: .8rem; font-weight: 700; }
+.art { position: absolute; z-index: -1; pointer-events: none; }
+.art-gem { width: min(32%, 15rem); right: -2rem; top: -1rem; color: var(--gold); opacity: .16; transform: rotate(12deg); }
+.art-wave { left: 0; bottom: 0; width: 100%; height: 5rem; opacity: .42; }
+/* 문서의 시행일과 문의 링크 */
+.hero > .hero-foot { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid rgba(255, 255, 255, .16); }
+.hero-foot p { flex-basis: 100%; font-size: .88rem; }
+.chip { display: inline-flex; align-items: center; gap: .45rem; min-height: var(--touch); padding: .2rem .95rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 99px; background: rgba(255, 255, 255, .1); color: #fff; font-size: .88rem; font-weight: 600; text-decoration: none; }
+a.chip:hover { background: rgba(255, 255, 255, .2); }
+
+/* 흰 바탕 카드와 버튼 */
+.panel { margin-top: 1.1rem; padding: clamp(1.2rem, 4.2vw, 2.1rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .4rem 1.25rem; border-radius: .8rem; background: #0f1e38; color: #fff; font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--blue); }
+.button-gold { background: var(--gold); color: #0b1629; font-weight: 800; }
+.button-gold:hover { background: #ffe6b7; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-top: 2.2rem; }
+.section-head h2 { font-size: 1.25rem; }
+.section-head span { color: var(--muted); font-size: .88rem; font-weight: 600; }
+
+/* 앱 이름, 지원 기기와 특징 */
+.app-card { border-top: 4px solid var(--accent); }
+.app-card > * + * { margin-top: 1rem; }
+.app-card > p { color: var(--body); }
+.app-head { display: flex; align-items: center; gap: 1.1rem; }
+.app-head > img { width: clamp(3.8rem, 15vw, 5.2rem); height: auto; border-radius: 22.5%; box-shadow: 0 10px 22px rgba(15, 30, 56, .22); flex: none; }
+.app-head h3 { margin-top: .3rem; font-size: clamp(1.25rem, 4vw, 1.55rem); }
+.app-head h3 a { color: inherit; text-decoration: none; }
+.app-head h3 a:hover { color: var(--blue); text-decoration: underline; }
+.app-head h1 { margin-top: .3rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tag { display: inline-flex; align-items: center; gap: .3rem; padding: .08rem .65rem; border-radius: .5rem; background: var(--blue-soft); color: var(--blue); font-size: .8rem; font-weight: 700; }
+.tag-language { background: #f3effe; color: #5b3fb0; }
+.tag-status { background: #e6f6f1; color: #11644d; }
+.pills { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; list-style: none; }
+.pills li { padding: .2rem .8rem; border: 1px solid var(--line); border-radius: 99px; background: #f8fafc; color: var(--muted); font-size: .84rem; font-weight: 600; }
+.hero .pills li { border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .1); color: #fff; }
+
+/* 스크린샷과 App Store 배지 */
+.store { padding: 1.1rem; border-radius: var(--radius-small); background: var(--hero); color: #fff; }
+main > .store { margin-top: 1.1rem; border-radius: var(--radius); padding: clamp(1.1rem, 4vw, 1.8rem); }
+.shots-strip { display: flex; gap: .7rem; margin-bottom: 1rem; padding: .2rem .1rem .8rem; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .35) transparent; border-bottom: 1px solid rgba(255, 255, 255, .16); }
+.shots-strip li { flex: 1 0 6rem; max-width: 9rem; scroll-snap-align: start; }
+.shots-strip img { display: block; width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, .14); border-radius: .85rem; }
+.store-get { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.store-get p { flex: 1 1 14rem; font-weight: 700; line-height: 1.55; }
+.store-get small { display: block; color: var(--gold); font-size: .78rem; font-weight: 800; letter-spacing: .08em; }
+.theme-wave .store-get small { color: var(--mint); }
+/* Apple 배지는 그림을 바꾸지 않고 둘레를 비워 둔다. */
+.store-badge { display: inline-flex; flex-direction: column; align-items: center; gap: .4rem; padding: .3rem; color: #fff; text-decoration: none; }
+.store-badge img { display: block; width: auto; height: 2.75rem; }
+.region { font-size: .84rem; font-weight: 700; line-height: 1.3; }
+
+/* 첫 화면 앱 카드의 문서 링크 */
+.app-links { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.app-links .button { margin-right: auto; }
+.doc-link { display: inline-flex; align-items: center; gap: .4rem; min-height: var(--touch); padding: .3rem .9rem; border: 1px solid var(--line); border-radius: .75rem; background: #f8fafc; color: var(--ink); font-size: .88rem; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.doc-link .icon { color: var(--muted); }
+.doc-link:hover { border-color: var(--blue); color: var(--blue); }
+
+/* 앱 페이지 아래의 관련 페이지 카드 */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin-top: 1.4rem; }
+.card { display: flex; align-items: center; gap: .85rem; padding: .95rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--surface); box-shadow: var(--shadow); color: var(--ink); font-weight: 700; line-height: 1.45; text-decoration: none; }
+.card > .icon { width: 1.5rem; height: 1.5rem; color: var(--accent-deep); }
+.card > img { border-radius: 22.5%; }
+.card small { display: block; color: var(--muted); font-size: .8rem; font-weight: 600; }
+.card .arrow { margin-left: auto; color: var(--muted); }
+.card:hover { border-color: var(--blue); color: var(--blue); }
+
+/* 문서와 가이드의 본문 */
+.prose { color: var(--body); }
+.prose > * + *, .prose section > div > * + * { margin-top: .7rem; }
+.prose h2 { display: flex; gap: .65rem; color: var(--ink); font-size: 1.18rem; }
+.prose h2::before { content: ""; flex: none; width: .28rem; height: 1.15em; margin-top: .14em; border-radius: 9px; background: var(--accent); }
+.prose ul { padding-left: 1.25em; }
+.prose li + li { margin-top: .35rem; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.prose th, .prose td { padding: .55rem .7rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose th { background: #f8fafc; color: var(--ink); }
+.prose .box { padding: 1rem 1.2rem; border-radius: var(--radius-small); background: var(--accent-soft); }
+.prose .box p { color: var(--accent-deep); }
+.note { padding: .85rem 1.05rem; border-left: .25rem solid var(--accent); border-radius: .75rem; background: var(--accent-soft); color: var(--body); }
+main > .note { margin-top: 1.1rem; }
+
+/* 지원: 가이드 안내와 자주 묻는 질문 */
+.guide-card { display: flex; align-items: center; gap: 1.3rem; margin-top: 1.1rem; padding: clamp(1.1rem, 4vw, 1.8rem); border: 1px solid #d8b77a; border-radius: var(--radius); background: linear-gradient(115deg, #fffdf7, #fbebc9); color: var(--body); text-decoration: none; }
+.guide-card svg { width: clamp(5rem, 22vw, 9rem); flex: none; }
+.guide-card small { display: block; color: #85590d; font-weight: 700; }
+.guide-card strong { display: block; margin-bottom: .3rem; color: var(--ink); font-size: 1.3rem; }
+.guide-card:hover { border-color: var(--blue); }
+.faq h2 { margin-bottom: .6rem; font-size: 1.2rem; }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary { position: relative; display: block; padding: .85rem 2.2rem .85rem 0; color: var(--blue); font-weight: 700; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: .5rem; top: 1.45rem; width: .55rem; height: .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.faq details[open] summary::after { transform: rotate(225deg); top: 1.7rem; }
+.faq details p { margin-bottom: .9rem; color: var(--body); }
+
+/* 사용 가이드: 넓은 화면에서는 목차를 왼쪽에 고정한다. */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .5rem; margin-top: 1.2rem; }
+.steps strong { grid-column: 1 / -1; }
+.steps a { display: flex; align-items: center; min-height: var(--touch); padding: .4rem .85rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); font-weight: 700; line-height: 1.4; text-decoration: none; }
+.steps a:hover { border-color: var(--blue); background: var(--blue-soft); }
+.chapters section { margin-top: 1.1rem; padding: clamp(1.1rem, 3.5vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); scroll-margin-top: 1rem; }
+.chapters section > * + * { margin-top: .7rem; }
+.chapters { min-width: 0; }
+.to-top { margin-top: 1.2rem; text-align: right; }
+/* g 뒤에 붙는 참고용 '돈' 표시는 g보다 작고 옅게 그린다. */
+.reference-unit { color: var(--muted); font-size: .82em; font-weight: 400; }
+/* 가이드의 화면 사진(guide.js) */
+.shots figure { margin: 0; }
+.shots figure + figure { margin-top: 1.2rem; }
+.shots figcaption { margin-top: .6rem; font-weight: 600; }
+.shot { position: relative; overflow: hidden; border: 2px solid #23364a; border-radius: .65rem; }
+.shot img { display: block; width: 100%; height: auto; }
+.mark { position: absolute; padding: 0; border: 3px solid #b84400; border-radius: .35rem; background: transparent; box-shadow: 0 0 0 2px #fff; }
+button.mark { cursor: pointer; }
+.shot-controls { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+.shot-controls button { min-height: var(--touch); padding: .3rem .9rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--surface); color: var(--blue); font: inherit; font-size: .92rem; font-weight: 650; cursor: pointer; }
+.shot-controls button[aria-pressed="true"] { border-color: #0f1e38; background: #0f1e38; color: #fff; }
+[hidden] { display: none !important; }
+@media (min-width: 68rem) {
+  .page-guide .top, .page-guide main, .page-guide footer { width: min(94%, 78rem); }
+  .guide { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+  .steps { position: sticky; top: 1rem; grid-template-columns: 1fr; margin-top: 1.1rem; }
+}
+
+/* 언어를 고르는 화면과 예전 주소의 이동 안내 */
+.choose { display: grid; justify-items: center; align-content: center; gap: 1rem; min-height: 90vh; text-align: center; }
+.choose nav { display: grid; gap: .7rem; width: min(100%, 20rem); }
+.choose nav a { display: grid; place-items: center; min-height: 3.4rem; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--surface); box-shadow: var(--shadow); color: var(--ink); font-weight: 700; text-decoration: none; }
+.choose nav a:hover { border-color: var(--blue); color: var(--blue); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; margin-top: 2.6rem; padding: 1.6rem 0 2.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
+
+@media (max-width: 30rem) {
+  .app-links .button { width: 100%; }
+  .store-get { justify-content: center; text-align: center; }
+  .shots-strip li { flex: 0 0 7.8rem; }
+  .guide-card { align-items: flex-start; }
+}
+@media (max-width: 23rem) { .languages .globe { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -1,0 +1,38 @@
+---
+layout: base
+---
+{%- comment -%} 문의와 자주 묻는 질문. 메일 제목과 끝의 app/source 줄은 문의 분류에 쓰므로 형식을 유지한다. {%- endcomment -%}
+{%- include context.html -%}
+{%- capture subject %}[{{ app.mail_tag }}] [Web] {{ ui.mail_subject | replace: '%app', copy.name }}{% endcapture -%}
+{%- assign subject = subject | url_encode | replace: '+', '%20' -%}
+{%- assign prompt = ui.mail_prompt | url_encode | replace: '+', '%20' -%}
+<div class="hero">
+  {% include art.html %}
+  <span class="eyebrow">{{ copy.name }}</span>
+  <h1>{{ page.title }}</h1>
+  {% for lead in page.leads %}<p>{{ lead }}</p>
+  {% endfor %}
+  <a class="button button-gold" id="contact" href="mailto:{{ site.email }}?subject={{ subject }}&amp;body={{ prompt }}%0D%0A%0D%0A%0D%0A%E2%94%80%E2%94%80%0D%0Aapp%3A%20{{ app.mail_tag }}%0D%0Asource%3A%20web">{{ site.email }}</a>
+</div>
+{% if app.pages contains 'guide' %}
+<a class="guide-card" href="/{{ lang }}/{{ app.id }}/guide/">
+  <svg viewBox="0 0 200 160" aria-hidden="true">
+    <path d="M8 37Q54 20 100 45Q146 20 192 37V137Q146 122 100 145Q54 122 8 137Z" fill="#142941" stroke="#142941" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M18 20Q60 9 100 35V132Q60 106 18 117Z" fill="white"/><path d="M182 20Q140 9 100 35V132Q140 106 182 117Z" fill="#fffaf0"/>
+    <path d="M100 35V132" stroke="#dfc79d" stroke-width="3"/><path d="M146 17L165 16V56L155 48L146 56Z" fill="#05644d"/>
+    <g transform="rotate(9 59 60)" stroke="#97631d" stroke-width="2" stroke-linejoin="round"><path d="M33 53L43 40H75L85 53L59 78Z" fill="#f6cf76"/><path d="M33 53H85M43 40L59 78L75 40M49 53L59 40L69 53" fill="none"/></g>
+    <path d="M36 89Q57 88 81 99M119 71L163 62M119 88L163 79M119 105L149 98" fill="none" stroke="#92a8bc" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <span>
+    {%- assign guide_url = '/' | append: lang | append: '/' | append: app.id | append: '/guide/' -%}
+    {%- assign guide = site.pages | where: 'url', guide_url | first %}
+    <small>{{ copy.guide_for }}</small>
+    <strong>{{ guide.title }} <span aria-hidden="true">→</span></strong>
+    {{ copy.guide_lead }}
+  </span>
+</a>
+{% endif %}
+<section class="panel faq">
+<h2>{{ ui.faq }}</h2>
+{{ content }}
+</section>

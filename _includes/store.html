@@ -1,0 +1,27 @@
+{%- comment -%} 앱 스크린샷과 App Store 배지. 이 언어의 스토어가 없으면 출시된 스토어 하나를 지역과 함께 보여 준다. {%- endcomment -%}
+{%- assign store_url = item.store[lang] -%}
+{%- assign region = nil -%}
+{%- unless store_url -%}
+  {%- assign store_url = item.store[item.store_default] -%}
+  {%- assign region = text.stores[item.store_default] -%}
+{%- endunless -%}
+{%- assign folder = item.screens[lang] -%}
+<div class="store">
+  {%- if folder %}
+  <ul class="shots-strip" tabindex="0" aria-label="{{ ui.screenshots | replace: '%app', item_copy.name }}">
+    {%- for shot in item.shots %}
+    <li><img src="/assets/{{ item.id }}/screens/{{ folder }}/{{ shot }}.webp" alt="{{ item_copy.shots[forloop.index0] }}" width="480" height="1043" loading="lazy" decoding="async"></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+  <div class="store-get">
+    <p><small>App Store</small>{{ item_copy.store_lead }}</p>
+    <a class="store-badge" href="{{ store_url }}" target="_blank" rel="noopener"{% if region %} aria-label="{{ ui.store_alt }} ({{ region }})"{% endif %}>
+      {%- comment -%} Apple이 제공하는 배지 그림이 없는 언어에서는 글자 버튼으로 보여 준다. {%- endcomment -%}
+      {%- assign badge_path = '/assets/app-store/' | append: lang | append: '.svg' -%}
+      {%- assign badge = site.static_files | where: 'path', badge_path | first -%}
+      {%- if badge -%}<img src="{{ badge_path }}" alt="{{ ui.store_alt }}" height="44">{%- else -%}<span class="button">{{ ui.store_alt }}</span>{%- endif -%}
+      {%- if region -%}<span class="region">{{ region }}</span>{%- endif -%}
+    </a>
+  </div>
+</div>

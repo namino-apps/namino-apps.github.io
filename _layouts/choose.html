@@ -1,0 +1,29 @@
+{%- comment -%} 언어를 고르는 화면. 자동 이동이 안 되는 환경에서는 세 링크로 고른다. {%- endcomment -%}
+<!doctype html>
+<html lang="{{ site.fallback_language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f1c38">
+<title>{{ site.title }}</title>
+{% unless page.target %}<link rel="canonical" href="{{ site.url }}/">
+{% for item in site.data.languages %}<link rel="alternate" hreflang="{{ item.code }}" href="{{ site.url }}/{{ item.code }}/{{ page.target }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+{% endunless %}{% include pick-language.html %}
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/logo.svg">
+<script src="/assets/site.js" defer></script>
+</head>
+<body class="page-choose">
+<main class="choose">
+  <img src="/assets/logo.svg" alt="" width="64" height="64">
+  <h1>{{ site.title }}</h1>
+  <nav aria-label="Language">
+    {%- for item in site.data.languages %}
+    <a href="/{{ item.code }}/{{ page.target }}" lang="{{ item.code }}" hreflang="{{ item.code }}" data-language="{{ item.code }}">{{ item.name }}</a>
+    {%- endfor %}
+  </nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# 한국어 화면의 공통 문구와 앱 소개. 다른 언어 파일과 항목이 같아야 한다.
+site:
+  title: NaMiNo Apps｜앱과 지원
+  leads:
+    - 매일을 조금 더 편하게 하는, 쓰기 쉬운 앱을 만듭니다.
+    - 매장에서 쓰는 전문 계산부터 매일의 기압・몸 상태 관리까지, 보면 바로 쓸 수 있는 단순한 도구를 전합니다.
+  apps_heading: 앱 목록
+  apps_sub: iPhone・iPad 앱
+ui:
+  separator: ｜
+  language: 언어
+  language_note: 고른 언어는 이 브라우저에만 저장합니다.
+  home: 홈
+  contact: 문의하기
+  related: 관련 페이지
+  details: 앱 소개
+  app_languages: 앱 지원 언어
+  released: 출시됨
+  released_elsewhere: 한국판 준비 중
+  store_alt: App Store에서 다운로드
+  screenshots: "%app 화면"
+  date: 시행일 %date
+  date_format: "%Y년 %-m월 %-d일"
+  faq: 자주 묻는 질문
+  steps: 찾아보기
+  back_to_top: 목차로 돌아가기
+  mail_subject: "%app 문의"
+  mail_prompt: "문의 내용을 여기에 적어 주세요:"
+  moved: 페이지 주소가 바뀌었습니다.
+stores: { ja: 일본 App Store, ko: 한국 App Store, en: 미국 App Store }
+pages:
+  guide: 사용 순서
+  support: 사용 방법・문의
+  privacy: 개인정보 취급
+  health: 건강정보 취급
+  disclaimer: 사용하기 전에
+apps:
+  metalledger:
+    name: 귀금속 매입 계산기
+    desc: 금과 백금 등의 시세와 중량으로 매입 금액을 계산합니다. 매장 직원용 감정 화면과 고객에게 금액을 보여주는 화면을 바꿔 가며 쓸 수 있습니다.
+    pills: [금・백금・은 매입 금액 계산, 적용률・소개 수수료 자동 계산, 고객 화면 비밀번호 잠금]
+    store_lead: 지금은 일본어판만 일본 App Store에서 받을 수 있습니다.
+    guide_lead: 시세 입력부터 거래 완료까지 반지 1점을 예로 설명합니다. 치금, 매장 품목, 비밀번호와 데이터 관리 방법도 있습니다.
+    guide_for: iPhone・iPad
+    shots: [오늘 시세를 입력하는 화면, 적용률을 골라 매입 단가를 확인하는 화면, 순도와 중량으로 하나씩 감정하는 화면, 매입가와 이익을 한눈에 확인하는 화면, 고객에게 금액과 명세를 보여주는 화면, 최근 거래를 확인하는 화면]
+  barohead:
+    name: 기압 파도
+    desc: 현재 위치나 등록한 장소의 기압 변화를 7일 앞까지 예보 그래프로 확인합니다. 기압이 크게 바뀌는 시간대를 알림과 위젯으로 알려 주고, 두통 기록과 기압 흐름을 나란히 돌아볼 수 있습니다.
+    pills: [7일 앞까지 기압 예보 그래프, 기압 하강 알림과 위젯, 두통 기록과 기압 흐름 돌아보기]
+    store_lead: 기압 변화 알림과 두통 기록 돌아보기
+    shots: [기압이 크게 바뀌는 시간을 그래프로 확인하는 화면, 두통을 기록한 때의 기압을 확인하는 화면, 두통 강도와 태그를 기록하는 화면, 두통이 있던 날을 달력에서 돌아보는 화면, 기압 하강 알림의 기준을 정하는 화면]

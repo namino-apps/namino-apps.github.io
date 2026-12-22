@@ -1,0 +1,41 @@
+---
+layout: base
+---
+{%- comment -%} 언어별 첫 화면: 소개와 앱 카드 목록 {%- endcomment -%}
+{%- include context.html -%}
+<div class="hero">
+  {% include art.html %}
+  <h1>{{ site.title }}</h1>
+  {% for lead in text.site.leads %}<p>{{ lead }}</p>
+  {% endfor %}
+</div>
+<div class="section-head" id="apps">
+  <h2>{{ text.site.apps_heading }}</h2>
+  <span>{{ text.site.apps_sub }}</span>
+</div>
+{% for item in site.data.apps %}
+{%- assign item_copy = text.apps[item.id] -%}
+{%- assign item_home = '/' | append: lang | append: '/' | append: item.id | append: '/' -%}
+<section class="panel app-card theme-{{ item.theme }}" aria-labelledby="{{ item.id }}">
+  <div class="app-head">
+    <img src="/assets/{{ item.id }}/icon.png" alt="" width="76" height="76">
+    <div>
+      {% include app-tags.html %}
+      <h3 id="{{ item.id }}"><a href="{{ item_home }}">{{ item_copy.name }}</a></h3>
+    </div>
+  </div>
+  <p>{{ item_copy.desc }}</p>
+  <ul class="pills">{% for pill in item_copy.pills %}<li>{{ pill }}</li>{% endfor %}</ul>
+  {% include store.html %}
+  <nav class="app-links" aria-label="{{ item_copy.name }}">
+    <a class="button" href="{{ item_home }}">{{ ui.details }} <span aria-hidden="true">→</span></a>
+    {%- for name in item.pages -%}
+    {%- assign target = item_home | append: name | append: '/' -%}
+    {%- assign found = site.pages | where: 'url', target | first -%}
+    {%- if found %}
+    <a class="doc-link" href="{{ target }}">{% include icon.html name=name %}{{ found.menu_title | default: found.title | escape }}</a>
+    {%- endif -%}
+    {%- endfor %}
+  </nav>
+</section>
+{% endfor %}
