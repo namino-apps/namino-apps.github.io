@@ -8,7 +8,7 @@
 - id: metalledger
   theme: gold
   mail_tag: MetalLedger
-  platform: iPhone・iPad
+  platforms: [iPhone, iPad]
   languages: [ja]
   pages: [guide, support, privacy, disclaimer]
   store:
@@ -22,7 +22,7 @@
 - id: barohead
   theme: wave
   mail_tag: BaroHead
-  platform: iPhone
+  platforms: [iPhone]
   languages: [ja, ko, en]
   pages: [support, privacy, health, disclaimer]
   store:

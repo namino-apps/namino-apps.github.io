@@ -17,25 +17,17 @@ layout: base
 {%- assign item_copy = text.apps[item.id] -%}
 {%- assign item_home = '/' | append: lang | append: '/' | append: item.id | append: '/' -%}
 <section class="panel app-card theme-{{ item.theme }}" aria-labelledby="{{ item.id }}">
-  <div class="app-head">
+  {%- comment -%} 링크는 이름 하나이고, 누르는 곳은 아이콘을 포함한 머리줄 전체다(site.css). 앱의 다른 페이지는 앱 소개에서 연결한다. {%- endcomment %}
+  <div class="app-head app-link">
     <img src="/assets/{{ item.id }}/icon.png" alt="" width="76" height="76">
     <div>
       {% include app-tags.html %}
       <h3 id="{{ item.id }}"><a href="{{ item_home }}">{{ item_copy.name }}</a></h3>
     </div>
+    <span class="arrow" aria-hidden="true">→</span>
   </div>
   <p>{{ item_copy.desc }}</p>
   <ul class="pills">{% for pill in item_copy.pills %}<li>{{ pill }}</li>{% endfor %}</ul>
   {% include store.html %}
-  <nav class="app-links" aria-label="{{ item_copy.name }}">
-    <a class="button" href="{{ item_home }}">{{ ui.details }} <span aria-hidden="true">→</span></a>
-    {%- for name in item.pages -%}
-    {%- assign target = item_home | append: name | append: '/' -%}
-    {%- assign found = site.pages | where: 'url', target | first -%}
-    {%- if found %}
-    <a class="doc-link" href="{{ target }}">{% include icon.html name=name %}{{ found.menu_title | default: found.title | escape }}</a>
-    {%- endif -%}
-    {%- endfor %}
-  </nav>
 </section>
 {% endfor %}

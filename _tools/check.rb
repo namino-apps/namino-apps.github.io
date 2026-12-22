@@ -100,6 +100,15 @@ documents.each do |path, html|
   fail!("#{path}: x-default가 빠짐") unless alternates['x-default']
 end
 
+# 첫 화면에는 앱 소개만 연결하므로, 나머지 페이지는 모두 앱 소개에서 열려야 한다.
+languages.product(apps).each do |code, app|
+  home = "/#{code}/#{app['id']}/"
+  body = ->(path) { documents[path].to_s[/<main.*<\/main>/m].to_s }
+  count = body["/#{code}/"].scan(%(href="#{home}")).size
+  fail!("/#{code}/: #{home} 링크가 #{count}개") unless count == 1
+  app['pages'].each { |page| fail!("#{home}: #{page} 링크가 빠짐") unless body[home].include?(%(href="#{home}#{page}/")) }
+end
+
 # 3. 예전 주소: 스크립트, meta 이동과 링크가 모두 같은 새 주소를 가리켜야 한다.
 legacy['pages'].each do |old, target|
   html = documents[old] or next fail!("예전 주소가 열리지 않음: #{old}")
