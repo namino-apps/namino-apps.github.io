@@ -87,14 +87,14 @@
       </ul>
       <div class="store-get">
         <div class="store-get-text">
-          <a class="store-badge" href="https://apps.apple.com/app/id6847201492" target="_blank" rel="noopener">
+          <span class="store-eyebrow">App Store</span>
+          <p class="store-lead">金・プラチナの査定から利益計算、お客様への提示まで</p>
+        </div>
+        <div class="store-badges">
+          <a class="store-badge" href="https://apps.apple.com/jp/app/id6847201492" target="_blank" rel="noopener">
             <img src="support/barohead/app-store-badge-ja.svg" alt="App Store からダウンロード" width="109" height="40">
           </a>
         </div>
-        <figure class="store-qr">
-          <img src="support/metalledger/qr.png" alt="App Store の 貴金属買取電卓 ページを開く QR コード" width="400" height="400" loading="lazy">
-          <figcaption>iPhone・iPad のカメラで読み取り</figcaption>
-        </figure>
       </div>
     </div>
 
@@ -155,14 +155,24 @@
       </ul>
       <div class="store-get">
         <div class="store-get-text">
-          <a class="store-badge" href="https://apps.apple.com/app/id6848453290" target="_blank" rel="noopener">
-            <img src="support/barohead/app-store-badge-ja.svg" alt="App Store からダウンロード" width="109" height="40">
+          <span class="store-eyebrow">App Store</span>
+          <p class="store-lead">気圧変化のお知らせと頭痛記録の振り返り</p>
+        </div>
+        <!-- 国ごとの App Store。ブラウザの言語に合うものを先頭に並べる -->
+        <div class="store-badges" data-store-sort>
+          <a class="store-badge" data-lang="ja" href="https://apps.apple.com/jp/app/id6848453290" target="_blank" rel="noopener">
+            <img src="support/barohead/app-store-badge-ja.svg" alt="App Store からダウンロード（日本）" width="109" height="40">
+            <span class="store-region">日本の App Store</span>
+          </a>
+          <a class="store-badge" data-lang="ko" href="https://apps.apple.com/kr/app/id6848453290" target="_blank" rel="noopener" lang="ko">
+            <img src="support/barohead/app-store-badge-ko.svg" alt="App Store에서 다운로드 (한국)" width="130" height="40">
+            <span class="store-region">한국 App Store</span>
+          </a>
+          <a class="store-badge" data-lang="en" href="https://apps.apple.com/us/app/id6848453290" target="_blank" rel="noopener" lang="en">
+            <img src="support/barohead/app-store-badge-en.svg" alt="Download on the App Store (other regions)" width="120" height="40">
+            <span class="store-region">Other regions</span>
           </a>
         </div>
-        <figure class="store-qr">
-          <img src="support/barohead/qr.png" alt="App Store の 気圧なみ ページを開く QR コード" width="400" height="400" loading="lazy">
-          <figcaption>iPhone のカメラで読み取り</figcaption>
-        </figure>
       </div>
     </div>
 
@@ -183,5 +193,17 @@
 <footer>
   <span>© NaMiNo Apps</span>
 </footer>
+<script>
+  // ブラウザの言語に合う App Store バッジを先頭にする（日本語・韓国語以外は英語）
+  (function () {
+    var langs = navigator.languages || [navigator.language || ""];
+    var first = String(langs[0] || "").toLowerCase();
+    var key = first.indexOf("ja") === 0 ? "ja" : first.indexOf("ko") === 0 ? "ko" : "en";
+    document.querySelectorAll("[data-store-sort]").forEach(function (box) {
+      var match = box.querySelector('[data-lang="' + key + '"]');
+      if (match) box.insertBefore(match, box.firstChild);
+    });
+  })();
+</script>
 </body>
 </html>

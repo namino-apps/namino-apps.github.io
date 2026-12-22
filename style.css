@@ -455,16 +455,55 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem 1.5rem;
   margin-top: 0.9rem;
-  padding-top: 1rem;
+  padding-top: 1.1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.store-get-text {
+  flex: 1 1 13rem;
+  min-width: 0;
+}
+
+.store-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wave-mint);
+}
+
+.theme-gold .store-eyebrow {
+  color: var(--gold);
+}
+
+.store-lead {
+  margin: 0.2rem 0 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  text-wrap: balance;
+}
+
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 
 /* Apple 公式バッジ（改変禁止・高さ 40px 以上・周囲に余白を確保） */
 .store-badge {
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
   line-height: 0;
+  text-decoration: none;
   border-radius: 0.6rem;
   transition: transform 0.18s ease, opacity 0.18s ease;
 }
@@ -478,37 +517,18 @@ a:focus-visible {
 .store-badge img {
   display: block;
   width: auto;
-  height: 3.1rem;
+  height: 2.75rem;
 }
 
-.store-qr {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+.store-region {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.store-qr img {
-  width: 5.6rem;
-  height: 5.6rem;
-  border-radius: 0.7rem;
-  background: #ffffff;
-  padding: 0.2rem;
-}
-
-.store-qr figcaption {
-  max-width: 6.5rem;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-/* スマホでは QR を隠し、ボタンを横幅いっぱいにする */
+/* スマホではスクリーンショットを横スクロールにし、ダウンロード欄を中央にそろえる */
 @media (max-width: 640px) {
-  .store-qr {
-    display: none;
-  }
-
   .shot-strip li,
   .theme-gold .shot-strip li {
     flex: 0 0 8rem;
@@ -519,10 +539,31 @@ a:focus-visible {
   }
 
   .store-get-text {
-    width: 100%;
+    flex-basis: 100%;
     text-align: center;
   }
 
+  .store-badges {
+    justify-content: center;
+  }
+
+  /* 国が複数あるときは、先頭（ブラウザの言語に合う国）だけをバッジで見せ、ほかは小さなボタンにする */
+  .store-badges[data-store-sort] .store-badge:first-child {
+    flex-basis: 100%;
+  }
+
+  .store-badges[data-store-sort] .store-badge:not(:first-child) img {
+    display: none;
+  }
+
+  .store-badges[data-store-sort] .store-badge:not(:first-child) .store-region {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
 }
 
 /* サポート一覧 & FAQ */
