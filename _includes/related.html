@@ -4,6 +4,7 @@
 {%- for name in app.pages -%}
   {%- assign target = app_home | append: name | append: '/' -%}
   {%- assign found = site.pages | where: 'url', target | first -%}
+  {%- if found.forward and name == key -%}{%- continue -%}{%- endif -%}
   {%- if found and target != page.url -%}
   {%- capture anchor %}id="{{ name }}"{% endcapture -%}
   <a class="card" href="{{ target }}"{% unless content contains anchor or name == key %} {{ anchor }}{% endunless %}>

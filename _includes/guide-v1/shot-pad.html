@@ -1,0 +1,8 @@
+{%- comment -%} 사용 가이드의 iPad 가로 화면 한 장. shot.html과 같고 그림의 크기만 다르다. {%- endcomment -%}
+<figure data-label="{{ include.label }}">
+<div class="shot">
+<img src="/assets/{{ page.shots }}/{{ include.image }}.webp" width="1600" height="1200" loading="lazy" alt="{{ include.caption }}">
+<i class="mark" aria-hidden="true" style="{{ include.mark }}"></i>
+</div>
+<figcaption>{{ include.caption }}</figcaption>
+</figure>

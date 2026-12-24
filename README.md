@@ -10,6 +10,9 @@ https://namino-apps.github.io 의 원본이다. `main`에 푸시하면 GitHub Pa
 | `/ko/` | 언어별 첫 화면 | `ko/index.html` |
 | `/ko/metalledger/` | 앱 소개 | `ko/metalledger/index.html` |
 | `/ko/metalledger/privacy/` | 앱의 각 페이지 | `ko/metalledger/privacy.html` |
+| `/ko/metalledger/guide/` | 가이드의 최신 판으로 자동 이동(iPad는 iPad용) | `ko/metalledger/guide.html` |
+| `/ko/metalledger/guide/v1/` | 가이드 1판, iPhone | `ko/metalledger/guide/v1.html` |
+| `/ko/metalledger/guide/v1/ipad/` | 가이드 1판, iPad | `ko/metalledger/guide/v1/ipad.html` |
 
 `ja`, `en`, `ko`가 같은 모양이다. 언어 메뉴, 검색엔진용 언어 연결(hreflang), 관련 페이지 카드는 파일이 있으면 자동으로 만들어진다.
 
@@ -35,6 +38,13 @@ App Store 배지는 Apple이 제공하는 그림을 `assets/app-store/zh.svg`에
 **앱 추가** `_data/apps.yml`과 각 `_data/text/언어.yml`의 `apps`에 앱을 더하고, `assets/앱/`에 아이콘과 스크린샷을, 언어별 폴더에 본문을 넣는다.
 
 **페이지 추가** 언어마다 `앱/페이지.html`을 만들고 `_data/apps.yml`의 `pages`와 각 문구 파일의 `pages`에 더한다.
+
+**가이드의 새 판 만들기** 앱을 낼 때마다가 아니라 화면이나 사용법이 크게 바뀔 때만 만든다. 작은 수정은 지금 판을 고친다. 개인정보처리방침과 면책사항은 판을 나누지 않는다.
+1. 언어마다 `guide/v2.html`과 `guide/v2/ipad.html`, 그림 폴더 `assets/metalledger/guide/v2`를 만든다. `v1`은 이전 앱이 쓰므로 지우지 않는다.
+2. 언어마다 `guide.html`의 `forward`와 `forward_ipad`를 `v2`로 바꾼다. 판이 없는 주소와 예전 주소가 새 판으로 이어진다.
+3. `support.html`의 가이드 링크도 `v2`로 바꾼다.
+
+영어 1판은 iPad 화면 하나뿐이라 `en/metalledger/guide/v1/ipad.html`이 `v1`로 이어 준다.
 
 **귀금속 앱 한국 출시 뒤** `_data/apps.yml`의 `metalledger` → `store`에 `ko: https://apps.apple.com/kr/app/id6847201492` 한 줄을 더하면 한국 링크와 '출시됨'으로 바뀐다. `languages`에 `ko`를, 한국어 스크린샷이 있으면 `screens`에 `ko: ko`를 더하고, `_data/text/ko.yml`의 `store_lead`도 고친다.
 

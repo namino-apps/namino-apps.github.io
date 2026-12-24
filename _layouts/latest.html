@@ -1,0 +1,12 @@
+---
+layout: base
+---
+{%- comment -%} 판 번호가 없는 주소에서 최신 판으로 이어 주는 화면. 이동은 base.html이 머리말에서 하고, 스크립트가 꺼져 있으면 meta와 이 링크로 이동한다. {%- endcomment -%}
+{%- include context.html -%}
+<div class="hero">
+  {% include art.html %}
+  <span class="eyebrow">{{ copy.name }}</span>
+  <h1>{{ page.title }}</h1>
+  <a class="button button-gold" href="{{ page.forward }}">{% if page.forward_ipad %}iPhone{% else %}{{ page.title }}{% endif %} <span aria-hidden="true">→</span></a>
+  {% if page.forward_ipad %}<a class="button button-gold" href="{{ page.forward_ipad }}">iPad <span aria-hidden="true">→</span></a>{% endif %}
+</div>

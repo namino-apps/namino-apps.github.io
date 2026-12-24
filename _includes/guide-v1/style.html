@@ -1,0 +1,36 @@
+{%- comment -%} 사용 가이드 1판의 네 페이지가 함께 쓰는 모양. 새 판을 만들어도 1판의 모양이 바뀌지 않게 따로 둔다. {%- endcomment -%}
+<style>
+/* 세로로 긴 iPhone 화면이 너무 커지지 않게 하고, 넓은 화면에서는 설명 옆에 놓는다. */
+.with-phone .shot { max-width: 19rem; margin-inline: auto; border-radius: 1.6rem; }
+.with-phone figcaption { max-width: 24rem; margin-inline: auto; text-align: center; }
+.with-phone .shot-controls { justify-content: center; }
+@media (min-width: 52rem) { .with-phone { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 2rem; align-items: start; } .with-phone > * + * { margin-top: 0; } }
+.device-switch { display: flex; gap: .5rem; margin: 0 0 1rem; padding-top: 1.2rem; }
+.device-switch a { min-height: var(--touch); padding: .6rem 1.3rem; border: 1px solid var(--line); border-radius: 99rem; background: var(--surface); color: var(--blue); font-weight: 700; text-decoration: none; }
+.device-switch a[aria-current] { border-color: #0f1e38; background: #0f1e38; color: #fff; }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; padding: 0; list-style: none; counter-reset: f; }
+.prose .flow li, .prose .tip-cards > .tip, .prose .pics > figure { margin-top: 0; }
+.flow li { text-align: center; counter-increment: f; }
+.flow img, .pics img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1rem; }
+.flow strong { display: block; margin-top: .6rem; color: var(--ink); }
+.flow strong::before { content: counter(f); display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; margin-right: .4rem; border-radius: 50%; background: #0f1e38; color: #fff; font-size: .85rem; }
+.flow span { font-size: .9rem; }
+.prose .best, .prose .terms { display: grid; gap: .7rem; margin-inline: 0; padding: 0; list-style: none; }
+.best { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.prose .best li, .prose .terms li { margin: 0; }
+.best li { padding: .9rem 1.1rem; border-left: 5px solid #d9a63a; border-radius: .7rem; background: var(--accent-soft); }
+.best strong { display: block; color: var(--ink); }
+:lang(ja) .best span, :lang(ja) .shots figcaption, :lang(ja) .pics figcaption, :lang(ja) .tip p { word-break: auto-phrase; }
+.terms li { display: flex; gap: .8rem; align-items: center; }
+.terms b { flex: none; min-width: 3.6rem; padding: .15rem .7rem; border-radius: 99rem; background: #0f1e38; color: #fff; text-align: center; font-size: .9rem; }
+.example + .example { margin-top: 2rem; }
+.chapters h3 { color: var(--ink); font-size: 1.08rem; }
+.pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: .7rem 0; align-items: start; }
+.pics figure { max-width: 26rem; margin: 0; }
+.pics figcaption { margin-top: .5rem; }
+.tip-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.tip { padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius-small); }
+.tip .pic { display: grid; place-items: center; height: 12rem; margin-bottom: .8rem; padding: .7rem; overflow: hidden; border-radius: .8rem; background: var(--accent-soft); }
+.tip img { max-width: 100%; max-height: 10.6rem; width: auto; height: auto; border-radius: .6rem; }
+.tip p { font-size: .95rem; }
+</style>

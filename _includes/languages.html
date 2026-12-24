@@ -8,6 +8,10 @@
       {%- assign same = target | append: key | append: '/' -%}
       {%- assign found = site.pages | where: 'url', same | first -%}
       {%- if found -%}{%- assign target = same -%}{%- endif -%}
+      {%- comment -%} 가이드의 판처럼 더 깊은 주소는 같은 주소의 번역이 있으면 그곳으로 간다. {%- endcomment -%}
+      {%- assign deep = page.url | remove_first: '/' | remove_first: lang | prepend: item.code | prepend: '/' -%}
+      {%- assign found = site.pages | where: 'url', deep | first -%}
+      {%- if found -%}{%- assign target = deep -%}{%- endif -%}
     {%- endif -%}
   <a href="{{ target }}" lang="{{ item.code }}" hreflang="{{ item.code }}" data-language="{{ item.code }}"{% if item.code == lang %} aria-current="page"{% endif %}>{{ item.name }}</a>
   {%- endfor %}

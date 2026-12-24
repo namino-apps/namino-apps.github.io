@@ -1,0 +1,314 @@
+---
+layout: guide
+title: 使い方ガイド（iPad）
+heading: はじめての買取査定
+eyebrow: '貴金属買取電卓'
+lead: '相場の入力から取引完了まで、iPadの横向きの画面を見ながら順番に試してみましょう。<br>オレンジの枠が、押す場所や確認する場所です。'
+start: 最初から見る
+shots: metalledger/guide/v1/ja-ipad
+steps:
+  - [flow, ひと目でわかる流れ]
+  - [best, おすすめの使い方]
+  - [menu, 画面を切り替える]
+  - [rates, 当日の相場を入れる]
+  - [fixed, 自動の単価を直す]
+  - [percent, 買取掛け率を決める]
+  - [entry, 品物を追加する]
+  - [ledger, 査定明細を確認する]
+  - [customer, お客様に提示する]
+  - [padlock, 鍵を押して変更する]
+  - [zero, 売らない品物を外す]
+  - [finish, 取引を完了する]
+  - [result, 結果をコピーする]
+  - [examples, 使用例]
+  - [hidden, 知って得する使い方]
+  - [shop, 品目を追加・編集する]
+  - [category, 分類を追加する]
+  - [base, 基準・自動を設定する]
+  - [security, パスコードを設定する]
+  - [data, 取引記録を管理する]
+---
+{% include guide-v1/style.html %}
+<style>
+.flow.pad { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+/* 가로로 긴 그림 하나만 있는 예시는 한 줄을 모두 쓴다. */
+.pics figure:only-child { grid-column: 1 / -1; max-width: none; }
+</style>
+<nav class="device-switch" aria-label="端末の選択">
+<a href="/ja/metalledger/guide/v1/">iPhone</a>
+<a href="/ja/metalledger/guide/v1/ipad/" aria-current="page">iPad</a>
+</nav>
+
+<section id="flow">
+<h2>ひと目でわかる流れ</h2>
+<p>4つの手順だけで完了します。</p>
+<ol class="flow pad">
+<li><img src="/assets/metalledger/guide/v1/ja-ipad/rates-s.webp" width="900" height="675" loading="lazy" alt="相場入力"><strong>相場入力</strong><span>K24の相場を入れて「相場を反映」</span></li>
+<li><img src="/assets/metalledger/guide/v1/ja-ipad/add-s.webp" width="900" height="675" loading="lazy" alt="品物入力"><strong>品物入力</strong><span>品位と重量を入れて「明細に追加」</span></li>
+<li><img src="/assets/metalledger/guide/v1/ja-ipad/customer-s.webp" width="900" height="675" loading="lazy" alt="お客様に提示"><strong>お客様に提示</strong><span>買取金額だけを見せる</span></li>
+<li><img src="/assets/metalledger/guide/v1/ja-ipad/result-s.webp" width="900" height="675" loading="lazy" alt="取引完了"><strong>取引完了</strong><span>保存して案内文をコピー</span></li>
+</ol>
+</section>
+
+<section id="best">
+<h2>おすすめの使い方</h2>
+<p>一日の流れに沿って、これだけ覚えれば大丈夫です。</p>
+<ul class="best">
+<li><strong>最初に一度</strong><span>パスコードをオンにし、よく使う品名を登録します。</span></li>
+<li><strong>開店したら</strong><span>K24の相場を入れて「相場を反映」。K18やK14は自動で変わります。</span></li>
+<li><strong>来店されたら</strong><span>品位と重量だけ入力。同じ品物は数量を増やすだけです。</span></li>
+<li><strong>金額を伝えるとき</strong><span>お客様用の画面を見せます。利益や手数料は表示されません。</span></li>
+<li><strong>「やめます」と言われたら</strong><span>お客様用の画面の鍵を開け、消しゴムでその品物だけ外します。</span></li>
+<li><strong>取引が終わったら</strong><span>案内文をコピーしてお客様に送ります。</span></li>
+</ul>
+</section>
+
+<section id="menu" class="with-pad">
+<div>
+<h2>画面を切り替える</h2>
+<p>左のメニューは常に表示されます。押すと画面が切り替わります。</p>
+<p>基本の流れは <strong>相場入力 → 品物入力 → お客様に提示 → 取引完了</strong> です。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="menu" label="メニュー" mark="left:0.67%;top:21.78%;width:12.00%;height:23.70%" caption="「相場・単価表」「査定・計算」「買取結果」「設定」から選びます。" %}
+</div>
+</section>
+
+<section id="rates" class="with-pad">
+<div>
+<h2>当日の相場を入れる</h2>
+<p>「相場・単価表」の左側の表に、取引先で確認した当日の相場を<strong>1gあたりの円</strong>で入力します。K24を変えると、K18やK14など「自動」と表示された単価も一緒に変わります（<a href='#base'>基準・自動とは</a>）。買い取らない品目は空欄のままで構いません。</p>
+<p>「相場を反映」を押すと、追加済みの査定明細も新しい相場で計算し直します。</p>
+<p class="note">アプリが相場を自動で取得することはありません。画面の金額は説明用の例です。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="rates" label="地金相場" mark="left:42.22%;top:47.41%;width:12.22%;height:25.63%" caption="左側の表で地金の金額欄を押して、当日の相場を入力します。" %}
+{% include guide-v1/shot-pad.html image="scrap" label="スクラップ" mark="left:42.44%;top:37.93%;width:11.56%;height:5.04%" caption="下へスクロールし、「基準」と表示されたK24の単価を入力します。" %}
+{% include guide-v1/shot-pad.html image="scrap" label="相場を反映" mark="left:20.00%;top:90.81%;width:79.00%;height:6.67%" caption="入力が終わったら、下の「相場を反映」を押します。" %}
+</div>
+</section>
+
+<section id="fixed" class="with-pad">
+<div>
+<h2>自動の単価を直す</h2>
+<p>自動の単価が取引先の単価と違うときは、金額欄を押して入力し直します。表示が<strong>「固定」</strong>に変わり、K24を変えても入力した金額が残ります。</p>
+<p>自動に戻すには「固定」を押し、戻す操作を選びます。変更は「相場を反映」を押すと査定に使われます。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="keypad" label="金額を直す" mark="left:53.89%;top:51.70%;width:28.00%;height:44.30%" caption="K14の金額欄を押すと、すぐ横にテンキーが開きます。" %}
+{% include guide-v1/shot-pad.html image="fixed" label="固定の単価" mark="left:37.11%;top:70.96%;width:17.00%;height:5.33%" caption="入力した金額は「固定」に変わります。" %}
+</div>
+</section>
+
+<section id="percent" class="with-pad">
+<div>
+<h2>買取掛け率を決める</h2>
+<p>右上の「買取掛け率」で、相場の何％で買い取るかを決めます。例：K18の相場13,962円に90%を掛けると、買取単価は<strong>1gあたり12,565円</strong>です（1円未満は切り捨て）。</p>
+<p class="note">掛け率は相場と違い、変えるとすぐに査定明細へ反映されます。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="rates" label="掛け率を選ぶ" mark="left:58.00%;top:10.67%;width:40.00%;height:11.56%" caption="75%・80%・85%・90%から選ぶか、数字を入力します。" %}
+{% include guide-v1/shot-pad.html image="scrap" label="分類ごとの掛け率" mark="left:88.33%;top:32.59%;width:9.56%;height:4.00%" caption="分類名の右の％を押すと、その分類だけ変えられます。" %}
+</div>
+</section>
+
+<section id="entry" class="with-pad">
+<div>
+<h2>品物を追加する</h2>
+<p>品位を選び、はかりで量った<strong>1個分の重量（g）</strong>を入力します。品名は候補を押すか、直接入力します。例：K18のブレスレット 5.6g → <strong>70,364円</strong></p>
+<p class="note">品名はお客様にも見えます。氏名、連絡先、社内メモは入力しないでください。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="menu" label="品位を選ぶ" mark="left:15.22%;top:35.41%;width:40.11%;height:21.19%" caption="中央の「査定品の入力」で種類と品位を選びます。" %}
+{% include guide-v1/shot-pad.html image="add" label="明細に追加" mark="left:15.33%;top:89.93%;width:39.89%;height:5.63%" caption="下へスクロールして重量と品名を入れ、金額を確認して押します。" %}
+</div>
+</section>
+
+<section id="ledger" class="with-pad">
+<div>
+<h2>査定明細を確認する</h2>
+<p>右側の「査定明細」で品物ごとの金額を確認します。品位が同じでも重さが違う場合は、別の明細にしてください。</p>
+<p>査定中の明細はアプリを終了しても残り、続きから再開できます。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="menu" label="数量を変える" mark="left:59.11%;top:86.07%;width:12.56%;height:5.19%" caption="同じ重さの品物は「＋」で数量を増やします。" %}
+{% include guide-v1/shot-pad.html image="menu" label="明細を削除" mark="left:92.11%;top:86.07%;width:4.67%;height:5.19%" caption="間違えた品物はごみ箱を押し、確認画面で削除します。" %}
+{% include guide-v1/shot-pad.html image="profit" label="利益を見る" mark="left:57.11%;top:4.30%;width:41.89%;height:26.96%" caption="「集計内訳」を開くと、紹介手数料と実質利益を確認できます。" %}
+</div>
+</section>
+
+<section id="customer" class="with-pad">
+<div>
+<h2>お客様に提示する</h2>
+<p>お客様用の画面には、品物ごとの重量・買取単価・金額と合計が表示されます。<strong>基準相場、掛け率、紹介手数料、利益は表示されません。</strong></p>
+<p class="note">当日の相場を反映していないときは確認画面が出ます。「相場を確認」を押して、先に確認してください。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="menu" label="提示する" mark="left:0.67%;top:86.52%;width:12.00%;height:9.78%" caption="明細を確認し、左下の「提示」を押します。" %}
+{% include guide-v1/shot-pad.html image="customer" label="お客様用の画面" mark="left:10.22%;top:4.89%;width:79.56%;height:15.85%" caption="この画面に切り替わったことを確かめてから、iPadをお客様へ向けてください。" %}
+</div>
+</section>
+
+<section id="padlock" class="with-pad">
+<div>
+<h2>鍵を押して変更する</h2>
+<p>お客様用の画面で数量を変えるときは、先に鍵を開けます。</p>
+<ul><li><strong>お渡しする前に：</strong>鍵が閉じているか確認しましょう。</li><li><strong>閉じ忘れても：</strong>スタッフ画面に戻るか、ほかのアプリに切り替えると自動で閉じます。</li><li><strong>開いていても：</strong>取引完了とスタッフ画面へ戻るときは、もう一度認証します。</li></ul><p class="note">鍵が表示されないときは、<a href='#security'>パスコード</a>がオフです。その場合はそのまま変更できます。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="lock-closed" label="① 鍵を押す" mark="left:84.11%;top:6.22%;width:4.56%;height:6.07%" caption="買取金額の横の鍵を押します。" %}
+{% include guide-v1/shot-pad.html image="lock-auth" label="② 認証する" mark="left:37.56%;top:43.70%;width:24.89%;height:24.74%" caption="4桁のパスコードを入力します。" %}
+{% include guide-v1/shot-pad.html image="lock-open" label="③ 変更する" mark="left:13.22%;top:47.26%;width:73.56%;height:5.63%" caption="数量を変えるか、消しゴムで品物を外します。終わったら鍵をもう一度押して閉じます。" %}
+</div>
+</section>
+
+<section id="zero" class="with-pad">
+<div>
+<h2>売らない品物を外す</h2>
+<p>お客様用の画面のまま品物を外せます。重量と品名は残るので、入力し直す必要はありません。0個の品物は取引に保存されません。</p>
+<p class="note">パスコードを使っている場合は、先に<a href='#padlock'>鍵</a>を開けてください。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="customer" label="0個にする" mark="left:82.22%;top:71.11%;width:4.78%;height:6.37%" caption="お客様が売らない品物の消しゴムを押します。" %}
+{% include guide-v1/shot-pad.html image="zero" label="元に戻す" mark="left:13.11%;top:74.22%;width:15.78%;height:6.22%" caption="合計から外れます。やはり売る場合は「＋」を押します。" %}
+</div>
+</section>
+
+<section id="finish" class="with-pad">
+<div>
+<h2>取引を完了する</h2>
+<p>取引せずに戻るときは「スタッフ画面へ戻る」を押します。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="customer" label="取引完了" mark="left:50.44%;top:90.81%;width:39.33%;height:6.67%" caption="お客様と金額を確認し、「取引を完了する」を押します。" %}
+{% include guide-v1/shot-pad.html image="confirm" label="もう一度確認" mark="left:50.22%;top:59.85%;width:12.89%;height:5.33%" caption="点数と買取額が正しければ「完了する」を押します。" %}
+</div>
+</section>
+
+<section id="result" class="with-pad">
+<div>
+<h2>結果をコピーする</h2>
+<p>お客様に送るときは<strong>「お客様ご案内文をコピー」</strong>を押し、メッセージに貼り付けて内容を確認してください。</p>
+<p>「社内用明細をコピー」には紹介手数料と利益が含まれます。お客様には送らないでください。</p>
+<p class="note">表示されるのは直近の1件だけです。必要な内容は次の取引の前に控えてください。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="result" label="直近の買取結果" mark="left:14.33%;top:3.56%;width:41.33%;height:36.15%" caption="完了すると、保存した取引が表示されます。" %}
+{% include guide-v1/shot-pad.html image="result" label="案内文をコピー" mark="left:14.33%;top:46.22%;width:41.33%;height:5.19%" caption="お客様に送るときは「お客様ご案内文をコピー」を押します。" %}
+</div>
+</section>
+
+<section id="examples">
+<h2>使用例</h2>
+<p>店頭でよくある場面を、そのまま試してみましょう。金額は説明用の例です。</p>
+<div class="example">
+<h3>1. K18のネックレスを1点買い取る</h3>
+<div class="pics">
+<figure><img src="/assets/metalledger/guide/v1/ja-ipad/ledger-132-215-504-383.webp" width="900" height="407" loading="lazy" alt="K18のネックレスを1点買い取る"><figcaption>品位から「K18」を選びます。</figcaption></figure>
+<figure><img src="/assets/metalledger/guide/v1/ja-ipad/ledger-524-236-881-420.webp" width="900" height="463" loading="lazy" alt="K18のネックレスを1点買い取る"><figcaption>重量12.5gを追加すると、買取額は<strong>157,062円</strong>です。</figcaption></figure>
+</div>
+<p class="note">同じ重さの品物が複数あるときは、数量を増やすだけです。</p>
+</div>
+<div class="example">
+<h3>2. 「指輪はやっぱりやめます」</h3>
+<div class="pics">
+<figure><img src="/assets/metalledger/guide/v1/ja-ipad/customer-92-33-808-140.webp" width="900" height="134" loading="lazy" alt="「指輪はやっぱりやめます」"><figcaption>最初の買取金額は<strong>243,150円</strong>です。</figcaption></figure>
+<figure><img src="/assets/metalledger/guide/v1/ja-ipad/zero-92-33-808-140.webp" width="900" height="134" loading="lazy" alt="「指輪はやっぱりやめます」"><figcaption>指輪の消しゴムを押すと、すぐに<strong>192,348円</strong>へ変わります。</figcaption></figure>
+</div>
+<p class="note">お客様用の画面のまま変更できます。気が変わったら「＋」で戻せます。</p>
+</div>
+<div class="example">
+<h3>3. 紹介で来店されたお客様</h3>
+<div class="pics">
+<figure><img src="/assets/metalledger/guide/v1/ja-ipad/fee-259-121-641-370.webp" width="900" height="586" loading="lazy" alt="紹介で来店されたお客様"><figcaption>「集計内訳」の紹介手数料で2%を選びます。</figcaption></figure>
+<figure><img src="/assets/metalledger/guide/v1/ja-ipad/profit-514-29-891-211.webp" width="900" height="434" loading="lazy" alt="紹介で来店されたお客様"><figcaption>手数料4,863円を引いた実質利益<strong>22,221円</strong>が表示されます。</figcaption></figure>
+</div>
+<p class="note">お客様への支払額は変わらず、お客様用の画面にも表示されません。</p>
+</div>
+<div class="example">
+<h3>4. 銀だけ70%で買い取る</h3>
+<div class="pics">
+<figure><img src="/assets/metalledger/guide/v1/ja-ipad/catrate-130-342-891-468.webp" width="900" height="149" loading="lazy" alt="銀だけ70%で買い取る"><figcaption>「相場・単価表」で銀スクラップの横の数字を押し、70と入力します。</figcaption></figure>
+</div>
+<p class="note">銀だけが「固定 70%」になり、金やプラチナは90%のままです。</p>
+</div>
+
+</section>
+
+<section id="hidden">
+<h2>知って得する使い方</h2>
+<p>気づきにくいけれど、覚えておくと早くなる機能です。</p>
+<div class="tip-cards">
+<div class="tip"><div class="pic"><img src="/assets/metalledger/guide/v1/ja-ipad/ledger-6-32-115-135.webp" width="720" height="679" loading="lazy" alt="左上の「相場更新」もボタン"></div><h3>左上の「相場更新」もボタン</h3><p>押すとすぐ「相場・単価表」が開きます。最後に相場を反映した日時も確認できます。</p></div>
+<div class="tip"><div class="pic"><img src="/assets/metalledger/guide/v1/ja-ipad/rates2-510-249-891-475.webp" width="720" height="427" loading="lazy" alt="単価表で品位を選ぶ"></div><h3>単価表で品位を選ぶ</h3><p>品目を押すと、その品位が選択されます。「査定・計算」に移って重量を入れてください。</p></div>
+<div class="tip"><div class="pic"><img src="/assets/metalledger/guide/v1/ja-ipad/qty-455-250-722-585.webp" width="720" height="903" loading="lazy" alt="数量は数字で一度に"></div><h3>数量は数字で一度に</h3><p>査定明細の数量を押すとテンキーが開きます。「＋」を何度も押す必要はありません。</p></div>
+<div class="tip"><div class="pic"><img src="/assets/metalledger/guide/v1/ja-ipad/add-120-26-900-675.webp" width="720" height="599" loading="lazy" alt="入力と明細を別々にスクロール"></div><h3>入力と明細を別々にスクロール</h3><p>品物の入力欄をスクロールしても、右側の査定明細とお支払額はそのまま見えます。</p></div>
+<div class="tip"><div class="pic"><img src="/assets/metalledger/guide/v1/ja-ipad/ledger-516-160-890-232.webp" width="720" height="139" loading="lazy" alt="査定中の明細もコピー"></div><h3>査定中の明細もコピー</h3><p>査定明細の横のコピーボタンを押します。社内用で利益が含まれるため、お客様には送らないでください。</p></div>
+<div class="tip"><div class="pic"><img src="/assets/metalledger/guide/v1/ja-ipad/names-259-120-641-442.webp" width="720" height="607" loading="lazy" alt="よく使う品名を登録"></div><h3>よく使う品名を登録</h3><p>品名の下の「＋」から10件まで登録できます。≡をドラッグすると順番が変わります。</p></div>
+<div class="tip"><div class="pic"><img src="/assets/metalledger/guide/v1/ja-ipad/ledger-514-30-891-155.webp" width="720" height="239" loading="lazy" alt="アプリを閉じても続きから"></div><h3>アプリを閉じても続きから</h3><p>査定の途中でアプリを終了しても明細は残ります。開き直して続けられます。</p></div>
+<div class="tip"><div class="pic"><img src="/assets/metalledger/guide/v1/ja-ipad/calc-259-120-641-548.webp" width="720" height="807" loading="lazy" alt="計算の流れを目で確認"></div><h3>計算の流れを目で確認</h3><p>「設定」の「計算設定」で、1円未満の処理を計算例で確認できます。</p></div>
+</div>
+</section>
+
+<section id="shop" class="with-pad">
+<div>
+<h2>品目を追加・編集する</h2>
+<p>お店で使う分類と品目を追加できます。分類は初期の分類を含めて6件、品目は分類ごとに10件までです。</p>
+<p>査定明細で使用中の品目は削除できません。</p>
+<p class="note">名前はお客様にも見えます。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="rates" label="一覧を開く" mark="left:14.33%;top:90.81%;width:5.11%;height:6.67%" caption="「相場・単価表」の下にある「＋」を押します。" %}
+{% include guide-v1/shot-pad.html image="items" label="編集を始める" mark="left:92.89%;top:3.70%;width:6.00%;height:5.04%" caption="分類を押すと品目が開きます。変えるときは「編集」を押します。" %}
+{% include guide-v1/shot-pad.html image="items-edit" label="直して保存" mark="left:23.67%;top:60.59%;width:52.67%;height:5.19%" caption="分類や品目を追加し、名前や順番を変えたら「完了」を押します。" %}
+</div>
+</section>
+
+<section id="category" class="with-pad">
+<div>
+<h2>分類を追加する</h2>
+<p>標準の一覧にない品物は、「品目の編集」の一番下にある「分類を追加」で新しい分類を作ります。<strong>分類名 → 品目 → 完了</strong> の順です。</p>
+<p class="note">保存したら「相場入力」で新しい品目の単価を入れてください。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="category-name" label="名前を決める" mark="left:30.11%;top:26.81%;width:39.78%;height:13.78%" caption="分類名を入力して「確定」を押します。" %}
+{% include guide-v1/shot-pad.html image="category-item" label="品目を入れる" mark="left:24.67%;top:79.11%;width:50.67%;height:4.59%" caption="新しい分類の「品目を追加」で品目を入れ、「完了」を押します。" %}
+</div>
+</section>
+
+<section id="base" class="with-pad">
+<div>
+<h2>基準・自動を設定する</h2>
+<p>基準の相場を1つ変えるだけで、ほかの単価も一緒に変わります。</p>
+<ul class="terms"><li><b>基準</b><span>自分で入れる代表の相場</span></li><li><b>自動</b><span>基準の何％かで計算</span></li><li><b>固定</b><span>自動の単価を直したもの</span></li><li><b>手動</b><span>基準と関係なく入れる単価</span></li></ul><p>例：K24が10,000円なら、72.91%のK18は<strong>7,291円</strong></p>
+<p class="note">基準は分類ごとに1つです。基準がない分類は、単価をすべて手入力します。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="base-list" label="基準と割合" mark="left:23.89%;top:36.15%;width:52.33%;height:53.04%" caption="一番上のK24が基準で、ほかはK24の何％かで決まります。" %}
+{% include guide-v1/shot-pad.html image="base-item" label="自動にする" mark="left:30.11%;top:57.48%;width:39.78%;height:18.22%" caption="品目の鉛筆を押し、「基準品目の%」を選んで割合を入れます。" %}
+</div>
+</section>
+
+<section id="security" class="with-pad">
+<div>
+<h2>パスコードを設定する</h2>
+<p>パスコードをオンにすると、お客様用の画面で数量を変えるとき、取引を完了するとき、スタッフ画面へ戻るときに認証します。対応する端末ではFace IDやTouch IDも使えます。</p>
+<p>忘れたときは、認証画面の「パスコードを忘れた場合」から本人確認をして設定し直します。</p>
+<p class="note">オフの間は、誰でもお客様用の画面からスタッフ画面へ戻れます。店頭で使う前にオンにしてください。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="settings" label="ロックと認証" mark="left:27.44%;top:22.96%;width:58.56%;height:9.04%" caption="「設定」で「ロックと認証」を押します。" %}
+{% include guide-v1/shot-pad.html image="lock" label="パスコード" mark="left:79.78%;top:34.07%;width:5.33%;height:3.85%" caption="「パスコード」をオンにし、数字4桁を登録します。" %}
+</div>
+</section>
+
+<section id="data" class="with-pad">
+<div>
+<h2>取引記録を管理する</h2>
+<p>完了した取引は端末に保存されます。直近の1件だけを消すときは「買取結果」の「この取引を削除」、過去の分も含めて消すときは「データ管理」の「すべての取引を削除」を押します。</p>
+<p class="note">削除した取引は元に戻せません。アプリを削除すると取引記録も消えるため、必要な内容は先に控えてください。</p>
+</div>
+<div class="shots">
+{% include guide-v1/shot-pad.html image="settings" label="データ管理" mark="left:27.44%;top:35.70%;width:58.56%;height:9.19%" caption="「設定」の「データ管理」で保存件数を確認できます。" %}
+</div>
+</section>
