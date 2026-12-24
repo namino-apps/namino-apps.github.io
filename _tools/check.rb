@@ -38,12 +38,16 @@ texts = languages.map do |code|
   next fail!("공통 문구 파일이 없음: #{file}") unless File.exist?(file)
   [code, YAML.load_file(file)]
 end.compact.to_h
+# 이 앱의 페이지가 있는 언어
+page_languages = ->(app) { app && app['page_languages'] || languages }
 all_keys = texts.values.flat_map { |t| keys(t) }.uniq
 texts.each do |code, text|
-  (all_keys - keys(text)).each { |key| fail!("_data/text/#{code}.yml에 없거나 개수가 다름: #{key}") }
+  absent = apps.reject { |app| page_languages[app].include?(code) }.map { |app| "/apps/#{app['id']}/" }
+  (all_keys - keys(text)).reject { |key| key.start_with?(*absent) }.each { |key| fail!("_data/text/#{code}.yml에 없거나 개수가 다름: #{key}") }
   keys(text).grep(/비어/).each { |key| fail!("_data/text/#{code}.yml: #{key}") }
   (languages - text['stores'].keys).each { |c| fail!("_data/text/#{code}.yml stores에 #{c} 없음") }
   apps.each do |app|
+    next unless page_languages[app].include?(code)
     copy = text['apps'][app['id']] or next fail!("_data/text/#{code}.yml에 앱 문구 없음: #{app['id']}")
     fail!("#{code} #{app['id']}: 스크린샷 설명과 사진 수가 다름") if copy['shots'].size != app['shots'].size
     expected = ['index'] + app['pages']
@@ -84,14 +88,16 @@ documents.each do |path, html|
   fail!("#{path}: 외부 스크립트나 스타일") if html =~ /<(script|link rel="stylesheet")[^>]*(src|href)="https?:/
 
   code = path.split('/')[1]
-  next unless languages.include?(code)
+  next if !languages.include?(code) || legacy['pages'].key?(path)
+  available = page_languages[apps.find { |a| a['id'] == path.split('/')[2] }]
   fail!("#{path}: lang이 #{code}가 아님") unless html.include?(%(<html lang="#{code}">))
   menu = html[/<nav class="languages".*?<\/nav>/m].to_s.scan(/href="([^"]*)" lang="([^"]*)"/)
-  fail!("#{path}: 언어 메뉴가 빠짐") unless menu.map(&:last) == languages
+  fail!("#{path}: 언어 메뉴가 빠짐") unless menu.map(&:last) == languages & available
   next if html.include?('name="robots" content="noindex"')
   fail!("#{path}: canonical이 다름") unless html.include?(%(rel="canonical" href="#{site}#{path}"))
   alternates = html.scan(/hreflang="([^"]*)" href="([^"]*)"/).to_h
-  languages.each do |other|
+  (alternates.keys - available - ['x-default']).each { |other| fail!("#{path}: 없는 언어 #{other}로 연결됨") }
+  available.each do |other|
     same = path.sub("/#{code}/", "/#{other}/")
     fail!("#{path}: #{other} 번역 페이지가 없음") unless documents[same]
     fail!("#{path}: hreflang #{other}가 빠짐") unless alternates[other] == site + same
@@ -102,6 +108,7 @@ end
 
 # 첫 화면에는 앱 소개만 연결하므로, 나머지 페이지는 모두 앱 소개에서 열려야 한다.
 languages.product(apps).each do |code, app|
+  next unless page_languages[app].include?(code)
   home = "/#{code}/#{app['id']}/"
   body = ->(path) { documents[path].to_s[/<main.*<\/main>/m].to_s }
   count = body["/#{code}/"].scan(%(href="#{home}")).size

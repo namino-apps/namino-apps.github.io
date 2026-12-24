@@ -14,7 +14,7 @@ https://namino-apps.github.io 의 원본이다. `main`에 푸시하면 GitHub Pa
 | `/ko/metalledger/guide/v1/` | 가이드 1판, iPhone | `ko/metalledger/guide/v1.html` |
 | `/ko/metalledger/guide/v1/ipad/` | 가이드 1판, iPad | `ko/metalledger/guide/v1/ipad.html` |
 
-`ja`, `en`, `ko`가 같은 모양이다. 언어 메뉴, 검색엔진용 언어 연결(hreflang), 관련 페이지 카드는 파일이 있으면 자동으로 만들어진다.
+`ja`, `en`, `ko`가 같은 모양이다. 앱에 없는 언어의 페이지는 만들지 않으며 `_data/apps.yml`의 `page_languages`에 있는 언어만 적는다(귀금속 앱은 `ja`, `ko`). 언어 메뉴, 검색엔진용 언어 연결(hreflang), 관련 페이지 카드는 파일이 있으면 자동으로 만들어진다.
 
 ## 폴더
 
@@ -43,8 +43,6 @@ App Store 배지는 Apple이 제공하는 그림을 `assets/app-store/zh.svg`에
 1. 언어마다 `guide/v2.html`과 `guide/v2/ipad.html`, 그림 폴더 `assets/metalledger/guide/v2`를 만든다. `v1`은 이전 앱이 쓰므로 지우지 않는다.
 2. 언어마다 `guide.html`의 `forward`와 `forward_ipad`를 `v2`로 바꾼다. 판이 없는 주소와 예전 주소가 새 판으로 이어진다.
 3. `support.html`의 가이드 링크도 `v2`로 바꾼다.
-
-영어 1판은 iPad 화면 하나뿐이라 `en/metalledger/guide/v1/ipad.html`이 `v1`로 이어 준다.
 
 **귀금속 앱 한국 출시 뒤** `_data/apps.yml`의 `metalledger` → `store`에 `ko: https://apps.apple.com/kr/app/id6847201492` 한 줄을 더하면 한국 링크와 '출시됨'으로 바뀐다. `languages`에 `ko`를, 한국어 스크린샷이 있으면 `screens`에 `ko: ko`를 더하고, `_data/text/ko.yml`의 `store_lead`도 고친다.
 

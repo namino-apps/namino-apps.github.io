@@ -2,6 +2,7 @@
 <nav class="languages" aria-label="{{ ui.language }}">
   <span class="globe">{% include icon.html name='globe' %}</span>
   {%- for item in site.data.languages -%}
+    {%- if app.page_languages -%}{%- unless app.page_languages contains item.code -%}{%- continue -%}{%- endunless -%}{%- endif -%}
     {%- assign target = '/' | append: item.code | append: '/' -%}
     {%- if app -%}{%- assign target = target | append: app.id | append: '/' -%}{%- endif -%}
     {%- if key -%}

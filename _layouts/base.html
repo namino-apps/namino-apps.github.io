@@ -21,8 +21,8 @@ location.replace((pad && (touchMac || /iPad/.test(navigator.userAgent)) ? pad : 
 </script>
 <noscript><meta http-equiv="refresh" content="0; url={{ page.forward }}"></noscript>
 {% endif %}{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">
-{% for item in site.data.languages %}{% assign target = '/' | append: item.code | append: path %}{% assign found = site.pages | where: 'url', target | first %}{% if found %}<link rel="alternate" hreflang="{{ item.code }}" href="{{ site.url }}{{ target }}">
-{% if item.code == site.fallback_language and app %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ target }}">
+{% assign default_code = app.page_languages[0] | default: site.fallback_language %}{% for item in site.data.languages %}{% if app.page_languages %}{% unless app.page_languages contains item.code %}{% continue %}{% endunless %}{% endif %}{% assign target = '/' | append: item.code | append: path %}{% assign found = site.pages | where: 'url', target | first %}{% if found %}<link rel="alternate" hreflang="{{ item.code }}" href="{{ site.url }}{{ target }}">
+{% if item.code == default_code and app %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ target }}">
 {% endif %}{% endif %}{% endfor %}{% unless app %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
 {% endunless %}{% endif %}<meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">

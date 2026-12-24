@@ -3,7 +3,7 @@ site:
   title: NaMiNo Apps | Apps and support
   leads:
     - Simple apps for work and everyday life.
-    - Work out what to pay for precious metals at the shop counter, or check the air pressure and keep a headache log.
+    - Check the air pressure ahead of time and keep a headache log.
   apps_heading: Apps
   apps_sub: iPhone and iPad apps
 ui:
@@ -36,14 +36,6 @@ pages:
   health: Health data
   disclaimer: Before you use the app
 apps:
-  metalledger:
-    name: Precious Metal Buying Calculator
-    desc: Works out what to pay for gold, platinum and silver from the day’s rates and the weight. Staff appraise on one screen, then show customers another that leaves out the buying rate and profit. The app is in Japanese only and is called 貴金属買取電卓.
-    pills: ["K24 to K9 gold, platinum and silver", Buying rate and referral fee included, Passcode lock for the customer screen]
-    store_lead: Available on the App Store in Japan. The app is in Japanese only.
-    guide_lead: Follows one ring from entering the day’s rates to checking the result. Menu names are given in Japanese with their meaning in English.
-    guide_for: iPad
-    shots: [Entering the day’s rates, Choosing a buying rate and checking unit prices, Appraising one item at a time by purity and weight, Checking the buying price and profit at a glance, Showing the customer the price and items, Checking the latest transaction]
   barohead:
     name: BaroNami
     desc: See the air pressure where you are, or at places you save, on a graph up to 7 days ahead. Alerts and widgets tell you when a big change is expected, and your headache log shows the pressure at the time.

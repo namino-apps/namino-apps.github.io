@@ -28,6 +28,14 @@ pages:
   /disclaimer/metalledger/: /ja/metalledger/disclaimer/
   /disclaimer/metalledger/ko/: /ko/metalledger/disclaimer/
   /privacy/barohead/ko/2026-12-16.html: /ko/barohead/privacy/2026-12-16/
+  # 앱에 영어가 없어 2026-12-25에 지운 귀금속 앱의 영어 페이지
+  /en/metalledger/: /ja/metalledger/
+  /en/metalledger/guide/: /ja/metalledger/guide/
+  /en/metalledger/guide/v1/: /ja/metalledger/guide/v1/
+  /en/metalledger/guide/v1/ipad/: /ja/metalledger/guide/v1/ipad/
+  /en/metalledger/support/: /ja/metalledger/support/
+  /en/metalledger/privacy/: /ja/metalledger/privacy/
+  /en/metalledger/disclaimer/: /ja/metalledger/disclaimer/
 
 # 내용 그대로 예전 주소에서 열려야 하는 파일(_legacy에 원본이 있다)
 files:
