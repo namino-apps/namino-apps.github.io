@@ -10,7 +10,7 @@
   {%- if folder %}
   <ul class="shots-strip" tabindex="0" aria-label="{{ ui.screenshots | replace: '%app', item_copy.name }}">
     {%- for shot in item.shots %}
-    <li><img src="/assets/{{ item.id }}/screens/{{ folder }}/{{ shot }}.webp" alt="{{ item_copy.shots[forloop.index0] }}" width="480" height="1043" loading="lazy" decoding="async"></li>
+    <li><img src="/assets/{{ item.id }}/screens/{{ folder }}/{{ shot }}.webp" alt="{{ item_copy.shots[forloop.index0] }}" width="480" height="{{ item.shot_height | default: 1043 }}" loading="lazy" decoding="async"></li>
     {%- endfor %}
   </ul>
   {%- endif %}

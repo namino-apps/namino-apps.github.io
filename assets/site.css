@@ -122,6 +122,8 @@ a.chip:hover { background: rgba(255, 255, 255, .2); }
 main > .store { margin-top: 1.1rem; border-radius: var(--radius); padding: clamp(1.1rem, 4vw, 1.8rem); }
 .shots-strip { display: flex; gap: .7rem; margin-bottom: 1rem; padding: .2rem .1rem .8rem; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .35) transparent; border-bottom: 1px solid rgba(255, 255, 255, .16); }
 .shots-strip li { flex: 1 0 6rem; max-width: 9rem; scroll-snap-align: start; }
+/* 사진이 9장이라 한 줄에 줄여 넣지 않고 옆으로 넘겨 본다 */
+@media (min-width: 30.01rem) { .theme-wave .shots-strip li { flex: 0 0 8.6rem; } }
 .shots-strip img { display: block; width: 100%; height: auto; border: 1px solid rgba(255, 255, 255, .14); border-radius: .85rem; }
 .store-get { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
 .store-get p { flex: 1 1 14rem; font-weight: 700; line-height: 1.55; }
