@@ -38,7 +38,7 @@ pages:
 apps:
   barohead:
     name: BaroNami
-    desc: See the air pressure where you are, or at places you save, on a graph up to 7 days ahead. Alerts and widgets tell you when a big change is expected, and your headache log shows the pressure at the time.
+    desc: See the air pressure where you are, or at a place you choose, on a graph up to 7 days ahead. Alerts and widgets tell you when a big change is expected, and your headache log shows the pressure at the time.
     pills: [Pressure forecast up to 7 days ahead, Pressure drop alerts and widgets, Headache log with air pressure]
-    store_lead: Pressure change alerts and a headache diary
-    shots: [Seeing on a graph when air pressure will drop, Checking the pressure around a logged headache, Logging a headache with a pain level and tags, Looking back at headache days on a calendar, Choosing when a pressure drop triggers an alert]
+    store_lead: Pressure change alerts and a headache log
+    shots: [Seeing on a graph when air pressure will drop, Checking the pressure around a logged headache, Logging a headache with a severity and tags, Looking back at headache days on a calendar, Choosing when a pressure drop triggers an alert]
