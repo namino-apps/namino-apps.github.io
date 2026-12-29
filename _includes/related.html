@@ -14,7 +14,7 @@
   </a>
   {%- endif -%}
 {%- endfor -%}
-{%- if key %}
+{%- if key and app.hidden != true %}
   <a class="card" href="{{ app_home }}">
     <img src="/assets/{{ app.id }}/icon.png" alt="" width="24" height="24">
     <span><small>{{ ui.details }}</small>{{ copy.name }}</span>

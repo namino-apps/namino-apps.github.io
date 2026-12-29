@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0f1c38">
+<meta name="theme-color" content="{{ app.theme_color | default: '#0f1c38' }}">
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
 {% if page.archive %}<meta name="robots" content="noindex">
@@ -20,7 +20,8 @@ var pad = {{ page.forward_ipad | jsonify }}, touchMac = /Macintosh/.test(navigat
 location.replace((pad && (touchMac || /iPad/.test(navigator.userAgent)) ? pad : {{ page.forward | jsonify }}) + location.search + location.hash);
 </script>
 <noscript><meta http-equiv="refresh" content="0; url={{ page.forward }}"></noscript>
-{% endif %}{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% endif %}{% else %}{% if app.hidden %}<meta name="robots" content="noindex">
+{% endif %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">
 {% assign default_code = app.page_languages[0] | default: site.fallback_language %}{% for item in site.data.languages %}{% if app.page_languages %}{% unless app.page_languages contains item.code %}{% continue %}{% endunless %}{% endif %}{% assign target = '/' | append: item.code | append: path %}{% assign found = site.pages | where: 'url', target | first %}{% if found %}<link rel="alternate" hreflang="{{ item.code }}" href="{{ site.url }}{{ target }}">
 {% if item.code == default_code and app %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ target }}">
 {% endif %}{% endif %}{% endfor %}{% unless app %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
@@ -33,7 +34,7 @@ location.replace((pad && (touchMac || /iPad/.test(navigator.userAgent)) ? pad : 
 </head>
 <body id="top" class="page-{{ page.layout }}{% if app %} theme-{{ app.theme }}{% endif %}">
 <header class="top">
-  <a class="brand" href="/{{ lang }}/{% if app %}{{ app.id }}/{% endif %}">
+  <a class="brand" href="/{{ lang }}/{% if app and app.hidden != true %}{{ app.id }}/{% endif %}">
     <img src="/assets/{% if app %}{{ app.id }}/icon.png{% else %}logo.svg{% endif %}" alt="" width="36" height="36">
     <span>{{ copy.name | default: site.title }}</span>
   </a>

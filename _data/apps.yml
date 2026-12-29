@@ -6,6 +6,8 @@
 #   pages      : 메뉴에 나오는 순서. 파일은 언어/앱/페이지.html
 #   store      : 언어별 App Store 주소. 없는 언어에서는 store_default의 스토어를 지역과 함께 보여 준다.
 #   screens    : 언어별 스크린샷 폴더. 없는 언어에서는 스크린샷을 숨긴다.
+#   theme_color : 브라우저 위쪽 막대의 색. 적지 않으면 홈페이지의 남색이다.
+#   hidden     : true면 첫 화면에 나오지 않고 검색엔진에도 올리지 않는다. 앱 소개, 스토어, 스크린샷이 없어도 되며 주소를 아는 사람만 연다.
 #   shot_height : 스크린샷의 세로 픽셀(가로는 480). 적지 않으면 1043이다.
 - id: metalledger
   theme: gold
@@ -38,3 +40,13 @@
     en: en
   shots: [01-today, 02-week, 03-watch, 04-ipad, 05-widget, 06-units, 07-alert, 08-detail, 09-calendar]
   shot_height: 1040
+
+# 출시 전이라 약관과 개인정보처리방침만 둔다. 출시할 때 할 일은 README의 '출시 전 앱의 페이지'에 있다.
+- id: vitaroutine
+  hidden: true
+  theme: vita
+  theme_color: '#f9e784'
+  mail_tag: VitaRoutine
+  platforms: [iPhone, Apple Watch]
+  languages: [ja, ko, en]
+  pages: [privacy, terms]

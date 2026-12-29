@@ -39,6 +39,8 @@ App Store 배지는 Apple이 제공하는 그림을 `assets/app-store/zh.svg`에
 
 **페이지 추가** 언어마다 `앱/페이지.html`을 만들고 `_data/apps.yml`의 `pages`와 각 문구 파일의 `pages`에 더한다.
 
+**출시 전 앱의 페이지** 약관과 개인정보처리방침만 먼저 공개할 때는 `_data/apps.yml`에 `hidden: true`로 앱을 더한다. 첫 화면과 다른 앱의 페이지에 나오지 않고 검색엔진에도 올리지 않으며, 주소를 아는 사람만 연다. 출시할 때는 `hidden` 줄을 지우고 `store`, `store_default`, `screens`, `shots`와 문구의 `pills`, `store_lead`, `shots`, 언어별 `index.html`과 `support.html`(`pages`에도 추가)을 채운다. 빠진 것은 아래 검사에서 나온다.
+
 **가이드의 새 판 만들기** 앱을 낼 때마다가 아니라 화면이나 사용법이 크게 바뀔 때만 만든다. 작은 수정은 지금 판을 고친다. 개인정보처리방침과 면책사항은 판을 나누지 않는다.
 1. 언어마다 `guide/v2.html`과 `guide/v2/ipad.html`, 그림 폴더 `assets/metalledger/guide/v2`를 만든다. `v1`은 이전 앱이 쓰므로 지우지 않는다.
 2. 언어마다 `guide.html`의 `forward`와 `forward_ipad`를 `v2`로 바꾼다. 판이 없는 주소와 예전 주소가 새 판으로 이어진다.
