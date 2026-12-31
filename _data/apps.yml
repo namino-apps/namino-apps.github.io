@@ -54,7 +54,7 @@
   hidden: true
   theme: vita
   theme_color: '#f9e784'
-  mail_tag: Gulp Check
+  mail_tag: Oh My Pills
   platforms: [iPhone, Apple Watch]
   languages: [ja, ko, en]
   pages: [privacy, terms]
