@@ -46,8 +46,6 @@ App Store 배지는 Apple이 제공하는 그림을 `assets/app-store/zh.svg`에
 2. 언어마다 `guide.html`의 `forward`와 `forward_ipad`를 `v2`로 바꾼다. 판이 없는 주소와 예전 주소가 새 판으로 이어진다.
 3. `support.html`의 가이드 링크도 `v2`로 바꾼다.
 
-**귀금속 앱 한국 출시 뒤** `_data/apps.yml`의 `metalledger` → `store`에 `ko: https://apps.apple.com/kr/app/id6847201492` 한 줄을 더하면 한국 링크와 '출시됨'으로 바뀐다. `languages`에 `ko`를, 한국어 스크린샷이 있으면 `screens`에 `ko: ko`를 더하고, `_data/text/ko.yml`의 `store_lead`도 고친다.
-
 ## 예전 주소를 지우면 안 되는 이유
 
 이미 설치된 앱과 App Store가 `/privacy/metalledger/`, `/support/barohead/ko/` 같은 예전 주소를 연다. 본문 파일의 `redirect_from`, `_legacy`와 `_data/legacy.yml`을 지우면 앱에서 개인정보처리방침이 열리지 않는다. 공개한 주소를 또 바꿀 때는 `redirect_from`과 `legacy.yml`에 지금 주소를 더한다.

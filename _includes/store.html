@@ -6,13 +6,17 @@
   {%- assign region = text.stores[item.store_default] -%}
 {%- endunless -%}
 {%- assign folder = item.screens[lang] -%}
+{%- assign shots = item.shots[lang] | default: item.shots -%}
 <div class="store">
   {%- if folder %}
   <ul class="shots-strip" tabindex="0" aria-label="{{ ui.screenshots | replace: '%app', item_copy.name }}">
-    {%- for shot in item.shots %}
+    {%- for shot in shots %}
     <li><img src="/assets/{{ item.id }}/screens/{{ folder }}/{{ shot }}.webp" alt="{{ item_copy.shots[forloop.index0] }}" width="480" height="{{ item.shot_height | default: 1043 }}" loading="lazy" decoding="async"></li>
     {%- endfor %}
   </ul>
+  {%- if item.shots_note[lang] %}
+  <p class="shots-note">{{ item.shots_note[lang] }}</p>
+  {%- endif %}
   {%- endif %}
   <div class="store-get">
     <p><small>App Store</small>{{ item_copy.store_lead }}</p>

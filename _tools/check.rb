@@ -49,7 +49,7 @@ texts.each do |code, text|
   apps.each do |app|
     next unless page_languages[app].include?(code)
     copy = text['apps'][app['id']] or next fail!("_data/text/#{code}.yml에 앱 문구 없음: #{app['id']}")
-    fail!("#{code} #{app['id']}: 스크린샷 설명과 사진 수가 다름") if copy['shots'].to_a.size != app['shots'].to_a.size
+    fail!("#{code} #{app['id']}: 스크린샷 설명과 사진 수가 다름") if copy['shots'].to_a.size != (app['shots'].is_a?(Hash) ? app['shots'][code] : app['shots']).to_a.size
     expected = (app['hidden'] ? [] : ['index']) + app['pages']
     expected.each { |page| fail!("본문 파일이 없음: #{code}/#{app['id']}/#{page}.html") unless File.exist?("#{code}/#{app['id']}/#{page}.html") }
   end
