@@ -11,11 +11,11 @@
 #   theme_color : 브라우저 위쪽 막대의 색. 적지 않으면 홈페이지의 남색이다.
 #   hidden     : true면 첫 화면에 나오지 않고 검색엔진에도 올리지 않는다. 앱 소개, 스토어, 스크린샷이 없어도 되며 주소를 아는 사람만 연다.
 #   shot_height : 스크린샷의 세로 픽셀(가로는 480). 적지 않으면 1043이다.
-# 출시 전이라 store와 스크린샷이 없다. 출시할 때 할 일은 README의 '출시 전 앱의 페이지'에 있다.
+# 출시 전이라 이름은 가명이고 store와 스크린샷이 없다. 출시할 때 할 일은 README의 '출시 전 앱의 페이지'에 있다.
 - id: vitaroutine
   theme: vita
   theme_color: '#f9e784'
-  mail_tag: Oh My Pills
+  mail_tag: Did You Take Your Pills
   platforms: [iPhone, Apple Watch]
   languages: [ja, ko, en]
   pages: [support, privacy, terms]
