@@ -3,9 +3,9 @@ site:
   title: NaMiNo Apps | Apps and support
   leads:
     - Simple apps for work and everyday life.
-    - Check the air pressure ahead of time and keep a headache log.
+    - Get reminders to take your pills, check the air pressure ahead of time and keep a headache log.
   apps_heading: Apps
-  apps_sub: iPhone and iPad apps
+  apps_sub: iPhone, iPad and Apple Watch apps
 ui:
   separator: " | "
   list_mark: " · "
@@ -18,6 +18,7 @@ ui:
   app_languages: App languages
   released: Available
   released_elsewhere: Available in Japan
+  coming: Coming soon
   store_alt: Download on the App Store
   screenshots: "%app screenshots"
   date: Effective %date
@@ -37,12 +38,15 @@ pages:
   disclaimer: Before you use the app
   terms: Terms
 apps:
+  vitaroutine:
+    name: Oh My Pills
+    desc: Get reminders for your medicine and supplements, and check them off with a tap. See today’s pills and your past history at a glance on iPhone and Apple Watch.
+    pills: [Pill reminders, Home and Lock Screen widgets, Month in pills]
+    store_lead: 'Did I take it? See at a glance.'
+    note: This is a personal log for checking off the pills you took, not a medical app. Reminders may be late or not arrive, so don’t rely on them alone for important medicine.
   barohead:
     name: BaroNami
     desc: See the air pressure where you are, or at a place you choose, on a graph up to 7 days ahead. Alerts and widgets tell you when a big change is expected, and your headache log shows the pressure at the time.
     pills: [Pressure forecast up to 7 days ahead, Pressure drop alerts and widgets, Headache log with air pressure]
     store_lead: Pressure change alerts and a headache log
     shots: [Today’s air pressure changes on a graph, The 7-day pressure forecast day by day, Checking pressure and logging a headache on Apple Watch, The graph and calendar on a larger iPad screen, Home Screen widgets with the pressure now and the next big change, Choosing a pressure unit, Notifications before a big pressure change, The pressure graph around a logged headache, Looking back at headache days with the calendar and report]
-  vitaroutine:
-    name: Oh My Pills
-    desc: An iPhone and Apple Watch app that reminds you to take your medicine and supplements and keeps a record of what you took.

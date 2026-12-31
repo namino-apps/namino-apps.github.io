@@ -3,9 +3,9 @@ site:
   title: NaMiNo Apps | 앱 소개와 지원
   leads:
     - 일상과 일터에서 편하게 쓸 수 있는 앱을 만듭니다.
-    - 귀금속 매입 금액 계산부터 기압 확인과 두통 기록까지 간단하게 할 수 있습니다.
+    - 약 먹을 시간 알림부터 기압 확인과 두통 기록, 귀금속 매입 금액 계산까지 간단하게 할 수 있습니다.
   apps_heading: 앱 목록
-  apps_sub: iPhone·iPad 앱
+  apps_sub: iPhone·iPad·Apple Watch 앱
 ui:
   separator: " | "
   list_mark: "·"
@@ -18,6 +18,7 @@ ui:
   app_languages: 앱 지원 언어
   released: 출시됨
   released_elsewhere: 한국판 준비 중
+  coming: 출시 준비 중
   store_alt: App Store에서 다운로드
   screenshots: "%app 화면"
   date: 시행일 %date
@@ -37,6 +38,12 @@ pages:
   disclaimer: 사용하기 전에
   terms: 이용 조건
 apps:
+  vitaroutine:
+    name: 약은 제때
+    desc: 약과 영양제 먹을 시간을 알려 주고, 먹은 약은 한 번 눌러 체크합니다. 오늘 먹을 약과 지난 기록을 iPhone과 Apple Watch에서 한눈에 볼 수 있습니다.
+    pills: [약 먹을 시간 알림, 홈 화면·잠금 화면 위젯, 한 달 돌아보기]
+    store_lead: 먹었는지 헷갈릴 때, 한눈에 확인하는 약 체크
+    note: 먹은 약을 스스로 체크하는 기록 앱이며, 의료 앱이 아닙니다. 알림은 늦거나 오지 않을 수 있으니 중요한 약은 알림에만 의지하지 마세요.
   metalledger:
     name: 귀금속 매입 계산기
     desc: 금, 백금, 은과 치금의 시세와 중량으로 매입 금액을 계산합니다. 계산은 직원 화면에서 하고 고객에게는 적용률과 이익이 나오지 않는 화면을 보여 줄 수 있습니다.
@@ -51,6 +58,3 @@ apps:
     pills: [7일 뒤까지 기압 예보, 기압 하강 알림과 위젯, 두통 기록과 기압 함께 보기]
     store_lead: 기압 변화 알림과 두통 기록을 한 앱에서
     shots: [오늘 기압의 변화를 그래프로 확인하는 화면, 7일 동안의 기압 예보를 하루씩 확인하는 화면, Apple Watch에서 기압을 보고 두통을 기록하는 화면, iPad에서 그래프와 달력을 크게 보는 화면, 홈 화면 위젯으로 지금 기압과 다가오는 변화를 확인하는 화면, 기압 단위를 고르는 화면, 기압이 크게 바뀌기 전에 받는 알림, 두통을 기록한 때의 기압을 그래프로 확인하는 화면, 두통이 있던 날을 달력과 리포트로 돌아보는 화면]
-  vitaroutine:
-    name: 약은 제때
-    desc: 약과 영양제 먹을 시간을 알려 주고 먹은 기록을 남기는 iPhone·Apple Watch 앱입니다.

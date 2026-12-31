@@ -55,7 +55,7 @@ texts.each do |code, text|
   end
   fail!("첫 화면 파일이 없음: #{code}/index.html") unless File.exist?("#{code}/index.html")
 end
-apps.reject { |app| app['hidden'] }.each { |app| fail!("#{app['id']}: store_default의 스토어가 없음") unless app['store'][app['store_default']] }
+apps.reject { |app| app['hidden'] || !app['store'] }.each { |app| fail!("#{app['id']}: store_default의 스토어가 없음") unless app['store'][app['store_default']] }
 
 # 2. 만들어진 모든 페이지: 링크, 앵커, 태그 짝과 언어 연결
 documents = Dir["#{OUT}/**/*.html"].map { |f| ['/' + f.delete_prefix("#{OUT}/").sub(/index\.html\z/, ''), File.read(f)] }.to_h

@@ -17,3 +17,6 @@ layout: base
   <ul class="pills">{% for pill in copy.pills %}<li>{{ pill }}</li>{% endfor %}</ul>
 </div>
 {% include store.html %}
+{%- if copy.note %}
+<p class="app-note">{{ copy.note }}</p>
+{%- endif %}

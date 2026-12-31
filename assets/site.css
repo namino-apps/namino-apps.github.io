@@ -114,6 +114,14 @@ a.chip:hover { background: rgba(255, 255, 255, .2); }
 .theme-vita .prose :is(th, td):first-child { min-width: 6.8em; }
 .theme-vita .chip { border-color: transparent; background: var(--surface); color: var(--ink); }
 .theme-vita a.chip:hover { background: #fff; color: var(--accent-deep); }
+.theme-vita .tag, .theme-vita .pills li { background: var(--surface); color: var(--ink); }
+.theme-vita.app-card .tag, .theme-vita.app-card .pills li { background: var(--accent-soft); }
+.theme-vita .hero .pills li { border-color: transparent; background: var(--surface); color: var(--ink); }
+.theme-vita .tag.tag-coming { background: #dff0d3; color: #355c22; }
+.theme-vita .store { color: var(--ink); }
+.theme-vita .store-get small { color: var(--accent-deep); }
+/* 앱 소개에는 큰 앱 아이콘이 있으므로 같은 알약 그림을 겹쳐 넣지 않는다. */
+.page-app .art-pill { display: none; }
 
 /* 흰 바탕 카드와 버튼 */
 .panel { margin-top: 1.1rem; padding: clamp(1.2rem, 4.2vw, 2.1rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
@@ -144,7 +152,8 @@ a.chip:hover { background: rgba(255, 255, 255, .2); }
 .app-head h1 { margin-top: .3rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tag { display: inline-flex; align-items: center; gap: .3rem; padding: .08rem .65rem; border-radius: .5rem; background: var(--blue-soft); color: var(--blue); font-size: .8rem; font-weight: 700; }
-.tag-language { background: #f3effe; color: #5b3fb0; }
+.tag-language { background: #f3effe; color: #5b3fb0; flex-wrap: wrap; }
+.tag-language span { white-space: nowrap; }
 .tag-status { background: #e6f6f1; color: #11644d; }
 .pills { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; list-style: none; }
 .pills li { padding: .2rem .8rem; border: 1px solid var(--line); border-radius: 99px; background: #f8fafc; color: var(--muted); font-size: .84rem; font-weight: 600; }
@@ -166,6 +175,10 @@ main > .store { margin-top: 1.1rem; border-radius: var(--radius); padding: clamp
 /* Apple 배지는 그림을 바꾸지 않고 둘레를 비워 둔다. */
 .store-badge { display: inline-flex; flex-direction: column; align-items: center; gap: .4rem; padding: .3rem; color: #fff; text-decoration: none; }
 .store-badge img { display: block; width: auto; height: 2.75rem; }
+/* 출시 전의 앱: 배지가 들어갈 자리의 알약 모양 표시. 누를 수 없다. */
+.store-coming { display: inline-flex; align-items: center; min-height: var(--touch); padding: .2rem 1.3rem; border-radius: 99px; background: var(--surface); color: var(--ink); font-weight: 800; }
+/* 앱 소개 아래의 주의 문구 */
+.app-note { margin-top: 1.1rem; padding: 0 .4rem; color: var(--muted); font-size: .88rem; }
 .region { font-size: .84rem; font-weight: 700; line-height: 1.3; }
 
 /* 앱 페이지 아래의 관련 페이지 카드 */

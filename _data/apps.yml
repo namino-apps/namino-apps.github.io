@@ -1,35 +1,24 @@
-# 앱마다 바뀌지 않는 정보. 언어별 문구는 _data/text에 둔다.
+# 앱마다 바뀌지 않는 정보. 언어별 문구는 _data/text에 둔다. 첫 화면에는 여기에 적은 순서로 나온다.
 #   theme      : 색과 배경 그림(assets/site.css의 theme-…)
 #   mail_tag   : 문의 메일 제목 앞의 앱 구분
 #   languages  : 출시된 앱이 지원하는 언어
 #   page_languages : 홈페이지에 이 앱의 페이지가 있는 언어. 적지 않으면 모든 언어다. 첫 번째가 그 밖의 언어 방문자에게 보일 언어다.
 #   pages      : 메뉴에 나오는 순서. 파일은 언어/앱/페이지.html
-#   store      : 언어별 App Store 주소. 없는 언어에서는 store_default의 스토어를 지역과 함께 보여 준다.
+#   store      : 언어별 App Store 주소. 없는 언어에서는 store_default의 스토어를 지역과 함께 보여 준다. 출시 전이라 store가 없으면 배지 대신 출시 준비 중이라고 나온다.
 #   screens    : 언어별 스크린샷 폴더. 없는 언어에서는 스크린샷을 숨긴다.
 #   shots      : 스크린샷 파일의 순서. 언어마다 사진이 다르면 언어별로 나누어 적는다. 장수는 모든 언어가 같아야 한다.
 #   shots_note : 스크린샷 아래에 붙이는 언어별 안내. 한국은 ‘돈’이 나오는 사진에 g 기준이라는 일러두기가 필요하다.
 #   theme_color : 브라우저 위쪽 막대의 색. 적지 않으면 홈페이지의 남색이다.
 #   hidden     : true면 첫 화면에 나오지 않고 검색엔진에도 올리지 않는다. 앱 소개, 스토어, 스크린샷이 없어도 되며 주소를 아는 사람만 연다.
 #   shot_height : 스크린샷의 세로 픽셀(가로는 480). 적지 않으면 1043이다.
-- id: metalledger
-  theme: gold
-  mail_tag: MetalLedger
-  platforms: [iPhone, iPad]
-  languages: [ja, ko]
-  page_languages: [ja, ko]
-  pages: [guide, support, privacy, disclaimer]
-  store:
-    ja: https://apps.apple.com/jp/app/id6847201492
-    ko: https://apps.apple.com/kr/app/id6847201492
-  store_default: ja
-  screens:
-    ja: ja
-    ko: ko
-  shots:
-    ja: [01-rates, 02-prices, 03-entry, 04-detail, 05-customer, 06-result]
-    ko: [01-answer, 02-rates, 03-customer, 04-percent, 05-zero, 06-dental]
-  shots_note:
-    ko: '일러두기: 중량과 금액은 g을 기준으로 계산하며, ‘돈’은 참고용 비법정단위입니다(1돈 = 3.75g). 화면의 시세와 금액은 예시입니다.'
+# 출시 전이라 store와 스크린샷이 없다. 출시할 때 할 일은 README의 '출시 전 앱의 페이지'에 있다.
+- id: vitaroutine
+  theme: vita
+  theme_color: '#f9e784'
+  mail_tag: Oh My Pills
+  platforms: [iPhone, Apple Watch]
+  languages: [ja, ko, en]
+  pages: [support, privacy, terms]
 
 - id: barohead
   theme: wave
@@ -49,12 +38,22 @@
   shots: [01-today, 02-week, 03-watch, 04-ipad, 05-widget, 06-units, 07-alert, 08-detail, 09-calendar]
   shot_height: 1040
 
-# 출시 전이라 약관과 개인정보처리방침만 둔다. 출시할 때 할 일은 README의 '출시 전 앱의 페이지'에 있다.
-- id: vitaroutine
-  hidden: true
-  theme: vita
-  theme_color: '#f9e784'
-  mail_tag: Oh My Pills
-  platforms: [iPhone, Apple Watch]
-  languages: [ja, ko, en]
-  pages: [privacy, terms]
+- id: metalledger
+  theme: gold
+  mail_tag: MetalLedger
+  platforms: [iPhone, iPad]
+  languages: [ja, ko]
+  page_languages: [ja, ko]
+  pages: [guide, support, privacy, disclaimer]
+  store:
+    ja: https://apps.apple.com/jp/app/id6847201492
+    ko: https://apps.apple.com/kr/app/id6847201492
+  store_default: ja
+  screens:
+    ja: ja
+    ko: ko
+  shots:
+    ja: [01-rates, 02-prices, 03-entry, 04-detail, 05-customer, 06-result]
+    ko: [01-answer, 02-rates, 03-customer, 04-percent, 05-zero, 06-dental]
+  shots_note:
+    ko: '일러두기: 중량과 금액은 g을 기준으로 계산하며, ‘돈’은 참고용 비법정단위입니다(1돈 = 3.75g). 화면의 시세와 금액은 예시입니다.'

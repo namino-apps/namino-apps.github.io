@@ -2,5 +2,5 @@
 <p class="tags">
   <span class="tag">{{ item.platforms | join: ui.list_mark }}</span>
   <span class="tag tag-language" title="{{ ui.app_languages }}">{% include icon.html name='globe' %}{% for code in item.languages %}{% assign name = site.data.languages | where: 'code', code | first %}{% unless forloop.first %}{{ ui.list_mark }}{% endunless %}<span lang="{{ code }}">{{ name.name }}</span>{% endfor %}</span>
-  <span class="tag tag-status">{% if item.store[lang] %}{{ ui.released }}{% else %}{{ ui.released_elsewhere }}{% endif %}</span>
+  <span class="tag tag-status{% unless item.store %} tag-coming{% endunless %}">{% if item.store == nil %}{{ ui.coming }}{% elsif item.store[lang] %}{{ ui.released }}{% else %}{{ ui.released_elsewhere }}{% endif %}</span>
 </p>
