@@ -39,7 +39,7 @@ pages:
   terms: Terms
 apps:
   vitaroutine:
-    name: Did You Take Your Pills?
+    name: Oh My Pills
     desc: Get reminders for your medicine and supplements, and check them off with a tap. See today’s pills and your past history at a glance on iPhone and Apple Watch.
     pills: [Pill reminders, Home and Lock Screen widgets, Month in pills]
     store_lead: 'Did I take it? See at a glance.'
